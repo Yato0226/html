@@ -228,6 +228,7 @@
           <!-- CABLE CLAMP / ZIP-TIE ANCHOR LAYER -->
           <g id="clamp-layer"></g>
           </g>
+          <g id="back-root" style="display:none"></g>
         </svg>
       </div>
 
@@ -258,7 +259,7 @@
             <li><strong class="text-slate-200">Click or hover</strong> any MCB, lamp, LED, push button, relay, terminal block, or wire to highlight its connected net.</li>
             <li>Use the <strong class="text-slate-200">Layer filters</strong> above to isolate 24 VDC, 220 VAC, Push Buttons, or Relay Coils.</li>
             <li>Toggle <strong class="text-slate-200">Cable Clamps</strong> to see recommended zip-tie / P-clip strain-relief points.</li>
-            <li>Use the <strong class="text-slate-200">View: FRONT/BACK</strong> toggle to flip the panel and see the rear side.</li>
+            <li>Use the <strong class="text-slate-200">View: FRONT/BACK</strong> toggle to switch to a genuine rear-face view — upright labels, rear sockets and holders, DIN clips, and behind-panel wiring looms (same live circuits, mirrored).</li>
             <li>Step through <strong class="text-slate-200">Build Mode (Steps 1–6)</strong> to wire the trainer safely one rail at a time.</li>
           </ul>
         </div>
@@ -479,70 +480,94 @@
       {
         id: 'TB1',
         name: 'TB1 — 24 VDC Power & LEDs',
-        voltage: '24 VDC · 5-Pin (10–15A)',
+        voltage: '24 VDC · 10-Pin · 2-Level (5 upper + 5 lower, 10–15A)',
         type: 'tb',
         accent: '#ef4444',
-        x: 515, y: 495, w: 118, h: 92,
+        x: 515, y: 495, w: 118, h: 112,
         pins: ['24V–', '24V+', 'LED-G', 'LED-R', 'LED-Y'],
+        lowerPins: ['24V–', '24V+', 'LED-G', 'LED-R', 'LED-Y'],
         pinout: [
-          'Pin 1: 24V– Common (LEDs + R1/R2 Pin 13)',
-          'Pin 2: 24V+ External Supply Input → LED bus (Pins 3–5) + TB3 Pin 4',
-          'Pin 3: Green 24V LED (+)',
-          'Pin 4: Red 24V LED (+)',
-          'Pin 5: Yellow 24V LED (+)'
+          'Upper Pin 1: 24V– Common (LEDs + R1/R2 Pin 13)',
+          'Upper Pin 2: 24V+ External Supply Input → LED bus (Pins 3–5) + TB3 Pin 4',
+          'Upper Pin 3: Green 24V LED (+)',
+          'Upper Pin 4: Red 24V LED (+)',
+          'Upper Pin 5: Yellow 24V LED (+)',
+          'Lower Pin 1: bridged continuation of Upper Pin 1',
+          'Lower Pin 2: bridged continuation of Upper Pin 2',
+          'Lower Pin 3: bridged continuation of Upper Pin 3',
+          'Lower Pin 4: bridged continuation of Upper Pin 4',
+          'Lower Pin 5: bridged continuation of Upper Pin 5'
         ],
-        note: 'Dedicated 24 VDC distribution block. Keep physically clear of TB2 (220 VAC).'
+        note: 'Dedicated 24 VDC distribution block. Keep physically clear of TB2 (220 VAC). Two-level block: upper level = field wiring, lower level = bridged continuation. Removable links join the two levels.'
       },
       {
         id: 'TB2',
         name: 'TB2 — 220 VAC Power & Lamps',
-        voltage: '220 VAC · 5-Pin (10–15A)',
+        voltage: '220 VAC · 10-Pin · 2-Level (5 upper + 5 lower, 10–15A)',
         type: 'tb',
         accent: '#3b82f6',
-        x: 653, y: 495, w: 118, h: 92,
+        x: 653, y: 495, w: 118, h: 112,
         pins: ['N', 'L', 'L-G', 'L-R', 'L-Y'],
+        lowerPins: ['N', 'L', 'L-G', 'L-R', 'L-Y'],
         pinout: [
-          'Pin 1: 220V N Common (Lamps + R3/R4 Pin 14)',
-          'Pin 2: 220V L Live Input (from MCB L OUT) → Lamp bus (Pins 3–5) + TB3 Pin 5',
-          'Pin 3: Green 220V Lamp (L)',
-          'Pin 4: Red 220V Lamp (L)',
-          'Pin 5: Yellow 220V Lamp (L)'
+          'Upper Pin 1: 220V N Common (Lamps + R3/R4 Pin 14)',
+          'Upper Pin 2: 220V L Live Input (from MCB L OUT) → Lamp bus (Pins 3–5) + TB3 Pin 5',
+          'Upper Pin 3: Green 220V Lamp (L)',
+          'Upper Pin 4: Red 220V Lamp (L)',
+          'Upper Pin 5: Yellow 220V Lamp (L)',
+          'Lower Pin 1: bridged continuation of Upper Pin 1',
+          'Lower Pin 2: bridged continuation of Upper Pin 2',
+          'Lower Pin 3: bridged continuation of Upper Pin 3',
+          'Lower Pin 4: bridged continuation of Upper Pin 4',
+          'Lower Pin 5: bridged continuation of Upper Pin 5'
         ],
-        note: 'Dedicated 220 VAC distribution block fed directly from the 2-pole MCB.'
+        note: 'Dedicated 220 VAC distribution block fed directly from the 2-pole MCB. Two-level block: upper level = field wiring, lower level = bridged continuation. Removable links join the two levels.'
       },
       {
         id: 'TB3',
         name: 'TB3 — Push Button Triggers & Rail Commons',
-        voltage: 'Control Signals · 5-Pin (10–15A)',
+        voltage: 'Control Signals · 10-Pin · 2-Level (5 upper + 5 lower, 10–15A)',
         type: 'tb',
         accent: '#eab308',
-        x: 791, y: 495, w: 118, h: 92,
+        x: 791, y: 495, w: 118, h: 112,
         pins: ['PB-R', 'PB-G', 'PB-Y', '24V+', '220L'],
+        lowerPins: ['PB-R', 'PB-G', 'PB-Y', '24V+', '220L'],
         pinout: [
-          'Pin 1: Red PB signal → patch to TB4 Pin 1 (R1 coil +)',
-          'Pin 2: Green PB signal → patch to TB4 Pin 2 (R2 coil +)',
-          'Pin 3: Yellow PB signal → patch to TB4 Pins 3 & 4 (R3/R4 coil L)',
-          'Pin 4: 24 VDC control common (linked to TB1 Pin 2)',
-          'Pin 5: 220 VAC control common (linked to TB2 Pin 2)'
+          'Upper Pin 1: Red PB signal → patch to TB4 Pin 1 (R1 coil +)',
+          'Upper Pin 2: Green PB signal → patch to TB4 Pin 2 (R2 coil +)',
+          'Upper Pin 3: Yellow PB signal → patch to TB4 Pins 3 & 4 (R3/R4 coil L)',
+          'Upper Pin 4: 24 VDC control common (linked to TB1 Pin 2)',
+          'Upper Pin 5: 220 VAC control common (linked to TB2 Pin 2)',
+          'Lower Pin 1: bridged continuation of Upper Pin 1',
+          'Lower Pin 2: bridged continuation of Upper Pin 2',
+          'Lower Pin 3: bridged continuation of Upper Pin 3',
+          'Lower Pin 4: bridged continuation of Upper Pin 4',
+          'Lower Pin 5: bridged continuation of Upper Pin 5'
         ],
-        note: 'Split commons: Pin 4 is 24 VDC, Pin 5 is 220 VAC — never bridge them. Patch Pins 1–3 to the matching TB4 coil triggers.'
+        note: 'Split commons: Pin 4 is 24 VDC, Pin 5 is 220 VAC — never bridge them. Patch Pins 1–3 to the matching TB4 coil triggers. Two-level block: upper level = field wiring, lower level = bridged continuation. Removable links join the two levels.'
       },
       {
         id: 'TB4',
         name: 'TB4 — Relay Coils & PE Ground',
-        voltage: 'Mixed Triggers · 5-Pin (10–15A)',
+        voltage: 'Mixed Triggers · 10-Pin · 2-Level (5 upper + 5 lower, 10–15A)',
         type: 'tb',
         accent: '#a855f7',
-        x: 929, y: 495, w: 118, h: 92,
+        x: 929, y: 495, w: 118, h: 112,
         pins: ['R1+', 'R2+', 'R3L', 'R4L', 'PE'],
+        lowerPins: ['R1+', 'R2+', 'R3L', 'R4L', 'PE'],
         pinout: [
-          'Pin 1: R1 (24 VDC) Coil + (Pin 14)',
-          'Pin 2: R2 (24 VDC) Coil + (Pin 14)',
-          'Pin 3: R3 (220 VAC) Coil L (Pin 13)',
-          'Pin 4: R4 (220 VAC) Coil L (Pin 13)',
-          'Pin 5: Chassis / Protective Earth (PE)'
+          'Upper Pin 1: R1 (24 VDC) Coil + (Pin 14)',
+          'Upper Pin 2: R2 (24 VDC) Coil + (Pin 14)',
+          'Upper Pin 3: R3 (220 VAC) Coil L (Pin 13)',
+          'Upper Pin 4: R4 (220 VAC) Coil L (Pin 13)',
+          'Upper Pin 5: Chassis / Protective Earth (PE)',
+          'Lower Pin 1: bridged continuation of Upper Pin 1',
+          'Lower Pin 2: bridged continuation of Upper Pin 2',
+          'Lower Pin 3: bridged continuation of Upper Pin 3',
+          'Lower Pin 4: bridged continuation of Upper Pin 4',
+          'Lower Pin 5: bridged continuation of Upper Pin 5'
         ],
-        note: 'Brings all 4 relay coil trigger pins down to terminal level for fast patching. Pins 1–2 are 24 VDC, Pins 3–4 are 220 VAC — observe separation and creepage.'
+        note: 'Brings all 4 relay coil trigger pins down to terminal level for fast patching. Pins 1–2 are 24 VDC, Pins 3–4 are 220 VAC — observe separation and creepage. Two-level block: upper level = field wiring, lower level = bridged continuation. Removable links join the two levels.'
       }
     ];
 
@@ -557,13 +582,13 @@
         id: 'W_MCB_L', label: 'MCB L OUT → TB2 Pin 2 (220V L)',
         layer: 'ac220', step: 1, color: '#d97706', width: 3.5,
         nets: ['MCB', 'TB2'],
-        d: 'M 222 233 L 222 255 L 482 255 L 482 470 L 688 470 L 688 495'
+        d: 'M 222 233 L 222 255 L 482 255 L 482 470 L 688 470 L 688 525'
       },
       {
         id: 'W_MCB_N', label: 'MCB N OUT → TB2 Pin 1 (220V N)',
         layer: 'ac220', step: 1, color: '#3b82f6', width: 3.5,
         nets: ['MCB', 'TB2'],
-        d: 'M 278 233 L 278 248 L 490 248 L 490 462 L 664 462 L 664 495'
+        d: 'M 278 233 L 278 248 L 490 248 L 490 462 L 664 462 L 664 525'
       },
 
       // STEP 2: 220 VAC Neutral Daisy-Chain (Lamps + R3/R4 Pin 14)
@@ -571,7 +596,7 @@
         id: 'W_N_LAMPS', label: 'TB2 Pin 1 (220V N) → 220V Lamps (X2 Daisy-Chain)',
         layer: 'ac220', step: 2, color: '#3b82f6', width: 3,
         nets: ['TB2', 'LAMP_R', 'LAMP_G', 'LAMP_Y'],
-        d: 'M 664 495 L 664 452 L 455 452 L 455 344 L 135 344 L 135 338 M 250 344 L 250 338 M 365 344 L 365 338'
+        d: 'M 664 525 L 664 452 L 455 452 L 455 344 L 135 344 L 135 338 M 250 344 L 250 338 M 365 344 L 365 338'
       },
       {
         id: 'W_N_R34', label: 'TB2 Pin 1 (220V N) → R3 & R4 Coil Pin 14',
@@ -585,7 +610,7 @@
         id: 'W_DC_COM_LEDS', label: 'TB1 Pin 1 (24V–) → 24V LEDs (– Daisy-Chain)',
         layer: 'dc24', step: 3, color: '#94a3b8', dash: '', width: 3,
         nets: ['TB1', 'LED_R', 'LED_G', 'LED_Y'],
-        d: 'M 526 495 L 526 442 L 444 442 L 444 458 L 135 458 L 135 449 M 250 458 L 250 449 M 365 458 L 365 449'
+        d: 'M 526 525 L 526 442 L 444 442 L 444 458 L 135 458 L 135 449 M 250 458 L 250 449 M 365 458 L 365 449'
       },
       {
         id: 'W_DC_COM_R12', label: 'TB1 Pin 1 (24V–) → R1 & R2 Coil Pin 13',
@@ -599,37 +624,37 @@
         id: 'W_LAMP_G', label: 'Green 220V Lamp (X1) → TB2 Pin 3',
         layer: 'ac220', step: 4, color: '#d97706', width: 2.5,
         nets: ['LAMP_G', 'TB2'],
-        d: 'M 250 282 L 250 272 L 464 272 L 464 478 L 712 478 L 712 495'
+        d: 'M 250 282 L 250 272 L 464 272 L 464 478 L 712 478 L 712 525'
       },
       {
         id: 'W_LAMP_R', label: 'Red 220V Lamp (X1) → TB2 Pin 4',
         layer: 'ac220', step: 4, color: '#f59e0b', width: 2.5,
         nets: ['LAMP_R', 'TB2'],
-        d: 'M 135 282 L 135 266 L 472 266 L 472 484 L 736 484 L 736 495'
+        d: 'M 135 282 L 135 266 L 472 266 L 472 484 L 736 484 L 736 525'
       },
       {
         id: 'W_LAMP_Y', label: 'Yellow 220V Lamp (X1) → TB2 Pin 5',
         layer: 'ac220', step: 4, color: '#ea580c', width: 2.5,
         nets: ['LAMP_Y', 'TB2'],
-        d: 'M 365 282 L 365 278 L 456 278 L 456 472 L 760 472 L 760 495'
+        d: 'M 365 282 L 365 278 L 456 278 L 456 472 L 760 472 L 760 525'
       },
       {
         id: 'W_LED_G', label: 'Green 24V LED (+) → TB1 Pin 3',
         layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
         nets: ['LED_G', 'TB1'],
-        d: 'M 250 401 L 250 388 L 434 388 L 434 480 L 574 480 L 574 495'
+        d: 'M 250 401 L 250 388 L 434 388 L 434 480 L 574 480 L 574 525'
       },
       {
         id: 'W_LED_R', label: 'Red 24V LED (+) → TB1 Pin 4',
         layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
         nets: ['LED_R', 'TB1'],
-        d: 'M 135 401 L 135 380 L 426 380 L 426 486 L 598 486 L 598 495'
+        d: 'M 135 401 L 135 380 L 426 380 L 426 486 L 598 486 L 598 525'
       },
       {
         id: 'W_LED_Y', label: 'Yellow 24V LED (+) → TB1 Pin 5',
         layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
         nets: ['LED_Y', 'TB1'],
-        d: 'M 365 401 L 365 394 L 442 394 L 442 474 L 622 474 L 622 495'
+        d: 'M 365 401 L 365 394 L 442 394 L 442 474 L 622 474 L 622 525'
       },
 
       // STEP 5: Push Button Signal Harness → TB3
@@ -637,19 +662,19 @@
         id: 'W_PB_R', label: 'Red Push Button → TB3 Pin 1',
         layer: 'pb', step: 5, color: '#facc15', width: 2.5,
         nets: ['PB_R', 'TB3'],
-        d: 'M 135 576 L 135 612 L 802 612 L 802 587'
+        d: 'M 135 576 L 135 612 L 802 612 L 802 577'
       },
       {
         id: 'W_PB_G', label: 'Green Push Button → TB3 Pin 2',
         layer: 'pb', step: 5, color: '#fde047', width: 2.5,
         nets: ['PB_G', 'TB3'],
-        d: 'M 250 576 L 250 620 L 826 620 L 826 587'
+        d: 'M 250 576 L 250 620 L 826 620 L 826 577'
       },
       {
         id: 'W_PB_Y', label: 'Yellow Push Button → TB3 Pin 3',
         layer: 'pb', step: 5, color: '#eab308', width: 2.5,
         nets: ['PB_Y', 'TB3'],
-        d: 'M 365 576 L 365 628 L 850 628 L 850 587'
+        d: 'M 365 576 L 365 628 L 850 628 L 850 577'
       },
 
       // STEP 6: Relay Coil Trigger Inputs (R1–R4) → TB4 & PE Ground
@@ -657,82 +682,88 @@
         id: 'W_COIL_R1', label: 'R1 Coil Pin 14 (+) → TB4 Pin 1',
         layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
         nets: ['R1', 'TB4'],
-        d: 'M 580 340 L 580 422 L 940 422 L 940 495'
+        d: 'M 580 340 L 580 422 L 940 422 L 940 525'
       },
       {
         id: 'W_COIL_R2', label: 'R2 Coil Pin 14 (+) → TB4 Pin 2',
         layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
         nets: ['R2', 'TB4'],
-        d: 'M 715 340 L 715 430 L 964 430 L 964 495'
+        d: 'M 715 340 L 715 430 L 964 430 L 964 525'
       },
       {
         id: 'W_COIL_R3', label: 'R3 Coil Pin 13 (L) → TB4 Pin 3',
         layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
         nets: ['R3', 'TB4'],
-        d: 'M 870 340 L 870 438 L 988 438 L 988 495'
+        d: 'M 870 340 L 870 438 L 988 438 L 988 525'
       },
       {
         id: 'W_COIL_R4', label: 'R4 Coil Pin 13 (L) → TB4 Pin 4',
         layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
         nets: ['R4', 'TB4'],
-        d: 'M 1005 340 L 1005 446 L 1012 446 L 1012 495'
+        d: 'M 1005 340 L 1005 446 L 1012 446 L 1012 525'
       },
       {
         id: 'W_PE', label: 'TB4 Pin 5 (PE) → Chassis Bond',
         layer: 'coil', step: 6, color: '#34d399', width: 2.5,
         nets: ['TB4', 'CHASSIS'],
-        d: 'M 1033 537 L 1033 620 L 1082 620'
+        d: 'M 1033 525 L 1033 620 L 1082 620'
       },
       // FIX: 24 VDC and 220 VAC distribution jumpers (close the load circuits)
       {
         id: 'W_JUMP_TB1', label: 'TB1 Pin 2 (24V+) → Pins 3–5 (LED + bus)',
         layer: 'dc24', step: 1, color: '#ef4444', width: 4,
         nets: ['TB1', 'LED_G', 'LED_R', 'LED_Y'],
-        d: 'M 550 537 L 619 537'
+        d: 'M 550 525 L 550 577 M 573 525 L 573 577 M 596 525 L 596 577 M 619 525 L 619 577'
       },
       {
         id: 'W_JUMP_TB2', label: 'TB2 Pin 2 (220V L) → Pins 3–5 (Lamp L bus)',
         layer: 'ac220', step: 1, color: '#d97706', width: 4,
         nets: ['TB2', 'LAMP_G', 'LAMP_R', 'LAMP_Y'],
-        d: 'M 688 537 L 757 537'
+        d: 'M 688 525 L 688 577 M 711 525 L 711 577 M 734 525 L 734 577 M 757 525 L 757 577'
+      },
+      {
+        id: 'W_JUMP_TB3', label: 'TB3 upper ↔ lower bridges (PB signals → patch outputs)',
+        layer: 'pb', step: 5, color: '#facc15', width: 2.2,
+        nets: ['TB3'],
+        d: 'M 803 525 L 803 577 M 826 525 L 826 577 M 849 525 L 849 577'
       },
       // FIX: per-rail control commons from the supply pins to TB3
       {
         id: 'W_COMMON_24', label: 'TB1 Pin 2 (24V+) → TB3 Pin 4 (24V control common)',
         layer: 'dc24', step: 5, color: '#ef4444', width: 2.5,
         nets: ['TB1', 'TB3'],
-        d: 'M 550 537 L 550 600 L 872 600 L 872 537'
+        d: 'M 550 577 L 550 600 L 872 600 L 872 577'
       },
       {
         id: 'W_COMMON_220', label: 'TB2 Pin 2 (220V L) → TB3 Pin 5 (220V control common)',
         layer: 'ac220', step: 5, color: '#d97706', width: 2.5,
         nets: ['TB2', 'TB3'],
-        d: 'M 688 537 L 688 604 L 895 604 L 895 537'
+        d: 'M 688 577 L 688 604 L 895 604 L 895 577'
       },
       // FIX: push-button signal → relay coil trigger patch leads
       {
         id: 'W_PATCH_R1', label: 'TB3 Pin 1 (PB-R) → TB4 Pin 1 (R1 coil +)',
         layer: 'pb', step: 5, color: '#facc15', width: 2.2,
         nets: ['TB3', 'TB4', 'R1'],
-        d: 'M 803 537 L 803 460 L 941 460 L 941 537'
+        d: 'M 803 525 L 803 460 L 941 460 L 941 525'
       },
       {
         id: 'W_PATCH_R2', label: 'TB3 Pin 2 (PB-G) → TB4 Pin 2 (R2 coil +)',
         layer: 'pb', step: 5, color: '#fde047', width: 2.2,
         nets: ['TB3', 'TB4', 'R2'],
-        d: 'M 826 537 L 826 464 L 964 464 L 964 537'
+        d: 'M 826 525 L 826 464 L 964 464 L 964 525'
       },
       {
         id: 'W_PATCH_R3', label: 'TB3 Pin 3 (PB-Y) → TB4 Pin 3 (R3 coil L)',
         layer: 'pb', step: 5, color: '#eab308', width: 2.2,
         nets: ['TB3', 'TB4', 'R3'],
-        d: 'M 849 537 L 849 468 L 987 468 L 987 537'
+        d: 'M 849 525 L 849 468 L 987 468 L 987 525'
       },
       {
         id: 'W_PATCH_R4', label: 'TB3 Pin 3 (PB-Y) → TB4 Pin 4 (R4 coil L)',
         layer: 'pb', step: 5, color: '#eab308', width: 2.2,
         nets: ['TB3', 'TB4', 'R4'],
-        d: 'M 849 537 L 849 472 L 1010 472 L 1010 537'
+        d: 'M 849 525 L 849 472 L 1010 472 L 1010 525'
       }
     ];
 
@@ -756,7 +787,7 @@
       {
         step: 1,
         title: 'Step 1 of 6: Main Feeds → TB1 / TB2',
-        desc: 'Run #16 AWG Brown/Amber (L) from MCB L OUT to TB2 Pin 2, and Blue (N) from MCB N OUT to TB2 Pin 1. Link TB2 Pin 2 → Pins 3–5 (Lamp L bus) and TB1 Pin 2 → Pins 3–5 (24V+ LED bus). Keep MCB switched OFF.'
+        desc: 'Run #16 AWG Brown/Amber (L) from MCB L OUT to TB2 Pin 2, and Blue (N) from MCB N OUT to TB2 Pin 1. Link TB2 Pin 2 → Pins 3–5 (Lamp L bus) and TB1 Pin 2 → Pins 3–5 (24V+ LED bus). Keep MCB switched OFF. TB1/TB2 are two-level blocks: feeds land on the upper level, bridges/returns on the lower level.'
       },
       {
         step: 2,
@@ -766,22 +797,22 @@
       {
         step: 3,
         title: 'Step 3 of 6: 24 VDC Common (0V) Daisy-Chain',
-        desc: 'From TB1 Pin 1 (24V–), daisy-chain Black/Slate wire to the (–) terminal on all three 24 VDC LEDs and Pin 13 (–) of R1 and R2.'
+        desc: 'From TB1 Pin 1 (24V–), daisy-chain Black/Slate wire to the (–) terminal on all three 24 VDC LEDs and Pin 13 (–) of R1 and R2. TB1 is a two-level block: feeds land on the upper level, bridges/returns on the lower level.'
       },
       {
         step: 4,
         title: 'Step 4 of 6: Lamp & LED Individual Feeds',
-        desc: 'Connect each 220 VAC lamp X1 to TB2 Pins 3–5, and each 24 VDC LED (+) to TB1 Pins 3–5. Add zip-tie clamps along the vertical trunk.'
+        desc: 'Connect each 220 VAC lamp X1 to TB2 Pins 3–5, and each 24 VDC LED (+) to TB1 Pins 3–5. Add zip-tie clamps along the vertical trunk. TB1/TB2 are two-level blocks: feeds land on the upper level, bridges/returns on the lower level.'
       },
       {
         step: 5,
         title: 'Step 5 of 6: Button Harness → TB3, Patch Leads → TB4',
-        desc: 'Route Yellow/control wires from the Red, Green, and Yellow push buttons to TB3 Pins 1–3. Patch Pin 1 → TB4 Pin 1 (R1), Pin 2 → TB4 Pin 2 (R2), Pin 3 → TB4 Pins 3 & 4 (R3/R4). Feed TB3 Pin 4 from TB1 Pin 2 (24V+) and Pin 5 from TB2 Pin 2 (220V L) — never bridge the two commons. Clamp at the base.'
+        desc: 'Route Yellow/control wires from the Red, Green, and Yellow push buttons to TB3 Pins 1–3. Patch Pin 1 → TB4 Pin 1 (R1), Pin 2 → TB4 Pin 2 (R2), Pin 3 → TB4 Pins 3 & 4 (R3/R4). Feed TB3 Pin 4 from TB1 Pin 2 (24V+) and Pin 5 from TB2 Pin 2 (220V L) — never bridge the two commons. Clamp at the base. TB3 is a two-level block: PB signals land on the lower level, the TB3 upper ↔ lower bridges carry them to the upper level for the patch leads, and the split commons terminate on the lower level — feeds land on the upper level, bridges/returns on the lower level.'
       },
       {
         step: 6,
         title: 'Step 6 of 6: Relay Coil Triggers → TB4 & PE Ground',
-        desc: 'Bring R1/R2 Pin 14 (+) and R3/R4 Pin 13 (L) down to TB4 Pins 1–4. Bond chassis ground (PE) from TB4 Pin 5 to the drawn chassis point. Inspect all clamps before testing!'
+        desc: 'Bring R1/R2 Pin 14 (+) and R3/R4 Pin 13 (L) down to TB4 Pins 1–4. Bond chassis ground (PE) from TB4 Pin 5 to the drawn chassis point. Inspect all clamps before testing! TB4 is a two-level block: feeds land on the upper level, bridges/returns on the lower level.'
       }
     ];
 
@@ -950,18 +981,42 @@
           tbTitle.textContent = c.id;
           g.appendChild(tbTitle);
 
-          // 5 screw terminals
+          // Upper level: 5 screw terminals
           c.pins.forEach((p, idx) => {
             const px = c.x + 12 + idx * 23;
             g.appendChild(createSVGEl('circle', {
-              cx: px, cy: c.y + 42, r: 6.5, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 1.2
+              cx: px, cy: c.y + 30, r: 6.5, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 1.2
             }));
             g.appendChild(createSVGEl('line', {
-              x1: px - 4, y1: c.y + 42, x2: px + 4, y2: c.y + 42,
+              x1: px - 4, y1: c.y + 30, x2: px + 4, y2: c.y + 30,
               stroke: '#64748b', 'stroke-width': 1.2
             }));
             const pText = createSVGEl('text', {
-              x: px, y: c.y + 66, 'text-anchor': 'middle',
+              x: px, y: c.y + 44, 'text-anchor': 'middle',
+              fill: '#cbd5e1', 'font-size': 7.5, 'font-family': 'JetBrains Mono'
+            });
+            pText.textContent = p;
+            g.appendChild(pText);
+          });
+
+          // Divider between the two levels
+          g.appendChild(createSVGEl('line', {
+            x1: c.x + 6, y1: c.y + 56, x2: c.x + c.w - 6, y2: c.y + 56,
+            stroke: '#475569', 'stroke-width': 1, 'stroke-dasharray': '4 3'
+          }));
+
+          // Lower level: 5 screw terminals
+          c.lowerPins.forEach((p, idx) => {
+            const px = c.x + 12 + idx * 23;
+            g.appendChild(createSVGEl('circle', {
+              cx: px, cy: c.y + 82, r: 6.5, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 1.2
+            }));
+            g.appendChild(createSVGEl('line', {
+              x1: px - 4, y1: c.y + 82, x2: px + 4, y2: c.y + 82,
+              stroke: '#64748b', 'stroke-width': 1.2
+            }));
+            const pText = createSVGEl('text', {
+              x: px, y: c.y + 98, 'text-anchor': 'middle',
               fill: '#cbd5e1', 'font-size': 7.5, 'font-family': 'JetBrains Mono'
             });
             pText.textContent = p;
@@ -1008,6 +1063,259 @@
 
         clampLayerEl.appendChild(g);
       });
+    }
+
+    // Rear-face view: same data model, geometrically mirrored (x -> 1120-x), upright text.
+    function renderBackView() {
+      const backRoot = document.getElementById('back-root');
+      if (!backRoot) return;
+      backRoot.innerHTML = '';
+      const mx = (x) => 1120 - x;
+      const rectX = (x, w) => 1120 - (x + w);
+      const text = (x, y, str, attrs = {}) => {
+        const t = createSVGEl('text', { x, y, 'text-anchor': 'middle', ...attrs });
+        t.textContent = str;
+        return t;
+      };
+      const mirrorD = (d) => {
+        let i = 0;
+        return d.replace(/-?\d+(?:\.\d+)?/g, (m) => {
+          const v = parseFloat(m);
+          const out = (i++ % 2 === 0) ? mx(v) : v;
+          return Number.isInteger(out) ? String(out) : String(Math.round(out * 10) / 10);
+        });
+      };
+
+      // Static panel outline + brackets (mirrored; panel is symmetric about x=560)
+      backRoot.appendChild(createSVGEl('rect', {
+        x: 30, y: 24, width: 1060, height: 632, rx: 14,
+        fill: 'url(#acrylicGrad)', stroke: '#475569', 'stroke-width': 2
+      }));
+      [18, 1088].forEach((bx) => {
+        backRoot.appendChild(createSVGEl('rect', {
+          x: rectX(bx, 14), y: 34, width: 14, height: 612, rx: 3,
+          fill: '#334155', stroke: '#64748b', 'stroke-width': 1
+        }));
+      });
+      backRoot.appendChild(text(560, 64, 'ECA 2 PROJECT — REAR / BACK WIRING', {
+        fill: '#cbd5e1', 'font-size': 22, 'font-weight': 700, 'letter-spacing': 3, opacity: 0.9
+      }));
+      backRoot.appendChild(text(560, 84, 'VIEWED FROM BEHIND THE PANEL · LABELS UPRIGHT · LIVE CIRCUITS UNCHANGED', {
+        fill: '#64748b', 'font-size': 11, 'font-family': 'JetBrains Mono', 'letter-spacing': 1.5
+      }));
+      backRoot.appendChild(createSVGEl('line', {
+        x1: mx(470), y1: 100, x2: mx(470), y2: 635,
+        stroke: '#334155', 'stroke-dasharray': '6 6', 'stroke-width': 1.5
+      }));
+      backRoot.appendChild(text(mx(250), 114, 'LEFT COLUMN — PROTECTION, INDICATORS & BUTTONS', {
+        fill: '#94a3b8', 'font-size': 11, 'font-weight': 600, 'letter-spacing': 1
+      }));
+      backRoot.appendChild(text(mx(775), 114, 'RIGHT COLUMN — 14-PIN MY4N RELAYS & TERMINAL BLOCKS', {
+        fill: '#94a3b8', 'font-size': 11, 'font-weight': 600, 'letter-spacing': 1
+      }));
+
+      // DIN rails (mirrored)
+      backRoot.appendChild(createSVGEl('rect', {
+        x: rectX(130, 240), y: 175, width: 240, height: 22, rx: 2,
+        fill: 'url(#dinGrad)', stroke: '#1e293b', 'stroke-width': 1
+      }));
+      backRoot.appendChild(text(mx(250), 170, 'DIN RAIL (SHORT)', {
+        fill: '#64748b', 'font-size': 9, 'font-family': 'JetBrains Mono'
+      }));
+      backRoot.appendChild(createSVGEl('rect', {
+        x: rectX(505, 540), y: 245, width: 540, height: 24, rx: 2,
+        fill: 'url(#dinGrad)', stroke: '#1e293b', 'stroke-width': 1
+      }));
+      backRoot.appendChild(text(mx(775), 238, 'DIN RAIL (MY4N SOCKETS)', {
+        fill: '#64748b', 'font-size': 9, 'font-family': 'JetBrains Mono'
+      }));
+
+      // Behind-panel wire looms: same wires, mirrored coordinates, muted
+      const backWireLayer = createSVGEl('g', { id: 'back-wire-layer', class: 'rear-wire-layer' });
+      WIRES.forEach((w) => {
+        const path = createSVGEl('path', {
+          d: mirrorD(w.d),
+          stroke: w.color,
+          'stroke-width': w.width || 2.8,
+          class: 'rear-wire-path',
+          'data-id': w.id,
+          'data-layer': w.layer,
+          fill: 'none',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          opacity: 0.85
+        });
+        if (w.dash) path.setAttribute('stroke-dasharray', w.dash);
+        backWireLayer.appendChild(path);
+      });
+      backRoot.appendChild(backWireLayer);
+
+      // Rear component faces
+      COMPONENTS.forEach((c) => {
+        const g = createSVGEl('g', { class: 'rear-comp', 'data-id': c.id });
+
+        if (c.type === 'mcb') {
+          const rx = rectX(c.x, c.w);
+          g.appendChild(createSVGEl('rect', {
+            x: rx, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2
+          }));
+          // DIN clip bar (rear face) — no front toggle bar
+          g.appendChild(createSVGEl('rect', {
+            x: rx + 10, y: c.y + 42, width: c.w - 20, height: 14, rx: 3,
+            fill: '#475569', stroke: '#1e293b', 'stroke-width': 1
+          }));
+          [rx + 24, rx + c.w / 2, rx + c.w - 24].forEach((px) => {
+            g.appendChild(createSVGEl('line', {
+              x1: px, y1: c.y + 42, x2: px, y2: c.y + 56,
+              stroke: '#1e293b', 'stroke-width': 1.5
+            }));
+          });
+          g.appendChild(text(rx + c.w / 2, c.y + 24, '2P MCB — REAR', {
+            fill: '#0f172a', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          }));
+          g.appendChild(text(rx + c.w / 2, c.y + 53, 'DIN CLIP', {
+            fill: '#e2e8f0', 'font-size': 8, 'font-family': 'JetBrains Mono', 'letter-spacing': 1
+          }));
+          // Two wire-entry ports, labeled L / N upright (mirrored terminal positions)
+          [['L', c.x + 27], ['N', c.x + 82]].forEach(([lbl, fx]) => {
+            const tx = mx(fx);
+            g.appendChild(createSVGEl('circle', {
+              cx: tx, cy: c.y + c.h - 10, r: 6, fill: '#1e293b', stroke: '#94a3b8', 'stroke-width': 1.2
+            }));
+            g.appendChild(text(tx, c.y + c.h - 20, lbl, {
+              fill: '#334155', 'font-size': 9, 'font-weight': 700
+            }));
+          });
+        } else if (c.type === 'lamp' || c.type === 'led' || c.type === 'pb') {
+          // Rear holder: dark ring + two terminal dots, no colored lens/highlight
+          const rcx = mx(c.cx);
+          const termLabels = c.type === 'lamp' ? ['X1', 'X2'] : c.type === 'led' ? ['+', '−'] : ['NO', 'COM'];
+          g.appendChild(createSVGEl('circle', {
+            cx: rcx, cy: c.cy, r: c.r + 6,
+            fill: '#1e293b', stroke: '#475569', 'stroke-width': 2
+          }));
+          g.appendChild(createSVGEl('circle', {
+            cx: rcx, cy: c.cy, r: c.r,
+            fill: '#0f172a', stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'
+          }));
+          termLabels.forEach((lbl, idx) => {
+            const tx = rcx + (idx === 0 ? -12 : 12);
+            g.appendChild(createSVGEl('circle', {
+              cx: tx, cy: c.cy - 4, r: 3.5, fill: '#cbd5e1', stroke: '#0f172a', 'stroke-width': 1
+            }));
+            g.appendChild(text(tx, c.cy + 12, lbl, {
+              fill: '#e2e8f0', 'font-size': 8, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+            }));
+          });
+          g.appendChild(text(rcx, c.cy + c.r + 22, c.label, {
+            fill: '#cbd5e1', 'font-size': 10, 'font-family': 'JetBrains Mono', 'font-weight': 600
+          }));
+        } else if (c.type === 'relay') {
+          // Rear socket base only — no glass casing. Two rows of 7 pin sockets.
+          const rx = rectX(c.x, c.w);
+          g.appendChild(createSVGEl('rect', {
+            x: rx, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#1e293b', stroke: '#475569', 'stroke-width': 2, class: 'rear-relay-socket'
+          }));
+          g.appendChild(text(rx + c.w / 2, c.y + 19, `${c.id} — 14-PIN SOCKET (REAR)`, {
+            fill: '#f8fafc', 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono',
+            textLength: 94, lengthAdjust: 'spacingAndGlyphs'
+          }));
+          g.appendChild(text(rx + c.w / 2, c.y + 34, c.coilType + ' COIL', {
+            fill: c.accent, 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          }));
+          for (let row = 0; row < 2; row++) {
+            for (let col = 0; col < 7; col++) {
+              const pinNo = row * 7 + col + 1;
+              const px = rx + 14 + col * ((c.w - 28) / 6);
+              const py = c.y + 58 + row * 50;
+              const isCoil = pinNo === 13 || pinNo === 14;
+              g.appendChild(createSVGEl('circle', {
+                cx: px, cy: py, r: 4,
+                fill: isCoil ? c.accent : '#0f172a',
+                stroke: isCoil ? c.accent : '#64748b',
+                'stroke-width': isCoil ? 2 : 1.2,
+                class: isCoil ? 'rear-relay-coil-pin' : 'rear-relay-pin'
+              }));
+              g.appendChild(text(px, py + 11, String(pinNo), {
+                fill: isCoil ? c.accent : '#94a3b8', 'font-size': 6, 'font-family': 'JetBrains Mono',
+                'font-weight': isCoil ? 700 : 400
+              }));
+            }
+          }
+          g.appendChild(text(rx + c.w / 2, c.y + c.h - 10, '13 · COIL · 14', {
+            fill: c.accent, 'font-size': 8.5, 'font-family': 'JetBrains Mono'
+          }));
+        } else if (c.type === 'tb') {
+          // Two-level terminal block from behind: rows at cy 525 / 577, divider y=551
+          const rx = rectX(c.x, c.w);
+          g.appendChild(createSVGEl('rect', {
+            x: rx, y: c.y, width: c.w, height: c.h, rx: 5,
+            fill: '#1e293b', stroke: c.accent, 'stroke-width': 1.8, class: 'rear-tb-housing'
+          }));
+          g.appendChild(text(rx + c.w / 2, c.y + 18, c.id, {
+            fill: '#f8fafc', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          }));
+          [{ labels: c.pins, cy: 525 }, { labels: c.lowerPins, cy: 577 }].forEach((level) => {
+            level.labels.forEach((p, idx) => {
+              const px = mx(c.x + 12 + idx * 23);
+              g.appendChild(createSVGEl('circle', {
+                cx: px, cy: level.cy, r: 6.5, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 1.2
+              }));
+              g.appendChild(createSVGEl('line', {
+                x1: px - 4, y1: level.cy, x2: px + 4, y2: level.cy,
+                stroke: '#64748b', 'stroke-width': 1.2
+              }));
+              g.appendChild(text(px, level.cy + 14, p, {
+                fill: '#cbd5e1', 'font-size': 7.5, 'font-family': 'JetBrains Mono'
+              }));
+            });
+          });
+          g.appendChild(createSVGEl('line', {
+            x1: rx + 6, y1: 551, x2: rx + c.w - 6, y2: 551,
+            stroke: '#475569', 'stroke-width': 1, 'stroke-dasharray': '4 3'
+          }));
+          g.appendChild(text(rx + c.w / 2, c.y + c.h - 4, '2-LEVEL · REAR', {
+            fill: c.accent, 'font-size': 7, 'font-family': 'JetBrains Mono', 'letter-spacing': 0.5
+          }));
+        }
+
+        backRoot.appendChild(g);
+      });
+
+      // Chassis bond, mirrored to x=38
+      const bond = createSVGEl('g', { id: 'back-chassis-bond', transform: `translate(${mx(1082)} 620)` });
+      bond.appendChild(createSVGEl('circle', { cx: 0, cy: 0, r: 6, fill: '#065f46', stroke: '#34d399', 'stroke-width': 1.8 }));
+      bond.appendChild(createSVGEl('line', { x1: -9, y1: 0, x2: 9, y2: 0, stroke: '#34d399', 'stroke-width': 2 }));
+      bond.appendChild(createSVGEl('line', { x1: -6, y1: 4, x2: 6, y2: 4, stroke: '#34d399', 'stroke-width': 1.6 }));
+      bond.appendChild(createSVGEl('line', { x1: -3, y1: 8, x2: 3, y2: 8, stroke: '#34d399', 'stroke-width': 1.2 }));
+      backRoot.appendChild(bond);
+      backRoot.appendChild(text(mx(1082) + 16, 624, 'PE', {
+        'text-anchor': 'start', fill: '#34d399', 'font-size': 9, 'font-family': 'JetBrains Mono', 'font-weight': 700
+      }));
+
+      // Clamp badges (mirrored, subtle) — kept in sync by the clamps toggle
+      const backClampLayer = createSVGEl('g', { id: 'back-clamp-layer' });
+      CLAMPS.forEach((cl) => {
+        const cg = createSVGEl('g', {
+          class: 'rear-clamp-badge',
+          style: `display: ${showClamps ? 'inline' : 'none'};`,
+          opacity: 0.85
+        });
+        const bx = mx(cl.x);
+        cg.appendChild(createSVGEl('circle', {
+          cx: bx, cy: cl.y, r: 9, fill: '#065f46', stroke: '#34d399', 'stroke-width': 1.8
+        }));
+        cg.appendChild(text(bx, cl.y + 3.5, 'T', {
+          fill: '#d1fae5', 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+        }));
+        const title = createSVGEl('title');
+        title.textContent = cl.label + ' (Zip-Tie / P-Clip)';
+        cg.appendChild(title);
+        backClampLayer.appendChild(cg);
+      });
+      backRoot.appendChild(backClampLayer);
     }
 
     /**
@@ -1148,11 +1456,9 @@
     document.getElementById('toggle-view').addEventListener('click', () => {
       showingBack = !showingBack;
       const viewRoot = document.getElementById('view-root');
-      if (showingBack) {
-        viewRoot.setAttribute('transform', 'translate(1120 0) scale(-1 1)');
-      } else {
-        viewRoot.removeAttribute('transform');
-      }
+      const backRoot = document.getElementById('back-root');
+      viewRoot.style.display = showingBack ? 'none' : '';
+      if (backRoot) backRoot.style.display = showingBack ? '' : 'none';
       document.getElementById('view-state').textContent = showingBack ? 'BACK' : 'FRONT';
     });
 
@@ -1162,6 +1468,12 @@
       clampLayerEl.querySelectorAll('.clamp-badge').forEach(el => {
         el.style.display = showClamps ? 'inline' : 'none';
       });
+      const backClampLayer = document.getElementById('back-clamp-layer');
+      if (backClampLayer) {
+        backClampLayer.querySelectorAll('.rear-clamp-badge').forEach(el => {
+          el.style.display = showClamps ? 'inline' : 'none';
+        });
+      }
     });
 
     // Step-by-step Build Mode Controls
@@ -1223,6 +1535,7 @@
     renderWires();
     renderComponents();
     renderClamps();
+    renderBackView();
     updateStepUI();
   </script>
 </body>
