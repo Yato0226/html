@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECA 2 Project — AC Lab Trainer Interactive Wiring Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Blueprint grid background for the SVG canvas */
+    .blueprint-bg {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+    /* Wire transitions and glow states */
+    .wire-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.25s ease, stroke-width 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .wire-dimmed {
+      opacity: 0.12 !important;
+      filter: none !important;
+    }
+    .wire-highlighted {
+      opacity: 1 !important;
+      stroke-width: 4.5px !important;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+    .wire-hidden {
+      display: none;
+    }
+    .comp-node {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.25s ease;
+    }
+    .comp-node:hover {
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+    }
+    .comp-selected {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.95)) !important;
+    }
+    .clamp-badge {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .clamp-badge:hover {
+      transform: scale(1.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 font-mono-tech font-bold text-sm">
+        AC
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-semibold tracking-wide text-white">
+          ECA 2 PROJECT — AC LAB TRAINER
+        </h1>
+        <p class="text-xs text-slate-400">
+          Interactive Acrylic A-Frame Wiring Guide &amp; Terminal Visualizer (#16 AWG Stranded)
+        </p>
+      </div>
+    </div>
+
+    <!-- Persistent Lab Safety Notice -->
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-300 text-xs font-medium">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+      </svg>
+      <span>Safety: Keep 24 VDC &amp; 220 VAC rails separated. Power OFF before adjusting clamps or jumpers.</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+    <!-- Left / Center Canvas Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Layer / Rail Filter Toolbar -->
+      <div class="px-4 py-2.5 border-b border-slate-800 bg-slate-900/60 flex flex-wrap items-center gap-2">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mr-1">Layers:</span>
+        <button data-layer="all" class="layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-sky-500 text-slate-950 transition">
+          All Wires
+        </button>
+        <button data-layer="dc24" class="layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-red-400 transition flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-400 inline-block -ml-2"></span>
+          24 VDC (– / +)
+        </button>
+        <button data-layer="ac220" class="layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-blue-400 transition flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-700 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block -ml-2"></span>
+          220 VAC (N / L)
+        </button>
+        <button data-layer="pb" class="layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-yellow-400 transition flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block -ml-2"></span>
+          Push Buttons
+        </button>
+        <button data-layer="coil" class="layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-purple-400 transition flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>
+          Relay Coils
+        </button>
+        <button id="toggle-clamps" class="ml-auto px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 hover:bg-emerald-500/30 transition flex items-center gap-1.5">
+          <span>🪢</span> Cable Clamps / Ties: <strong id="clamp-state">ON</strong>
+        </button>
+      </div>
+
+      <!-- Step-by-Step Build Mode Bar -->
+      <div class="px-4 py-2.5 border-b border-slate-800 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Build Mode:</span>
+          <button id="btn-prev-step" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium disabled:opacity-40 transition">
+            ← Prev Step
+          </button>
+          <span id="step-indicator" class="font-mono-tech text-xs px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">
+            Overview (All)
+          </span>
+          <button id="btn-next-step" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-xs font-medium text-white transition">
+            Next Step →
+          </button>
+          <button id="btn-exit-step" class="hidden px-2 py-1 rounded text-xs text-slate-400 hover:text-white underline">
+            Exit Step Mode
+          </button>
+        </div>
+        <div id="step-instruction" class="text-xs text-slate-300 max-w-2xl">
+          Click <strong>Next Step →</strong> for a guided 6-step wiring walkthrough, or click any component/wire to inspect its pinout and connected net.
+        </div>
+      </div>
+
+      <!-- Interactive SVG Schematic Canvas -->
+      <div class="flex-1 blueprint-bg relative overflow-auto p-3 sm:p-5 flex items-center justify-center min-h-[520px]">
+        <svg id="trainer-svg" viewBox="0 0 1120 680" class="w-full max-w-[1120px] h-auto select-none">
+          <defs>
+            <!-- Acrylic Frame Gradient -->
+            <linearGradient id="acrylicGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(148, 163, 184, 0.14)" />
+              <stop offset="50%" stop-color="rgba(226, 232, 240, 0.05)" />
+              <stop offset="100%" stop-color="rgba(56, 189, 248, 0.08)" />
+            </linearGradient>
+            <!-- DIN Rail Metallic -->
+            <linearGradient id="dinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="50%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#475569" />
+            </linearGradient>
+            <!-- Relay Body Glass -->
+            <linearGradient id="relayGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(56, 189, 248, 0.35)" />
+              <stop offset="100%" stop-color="rgba(14, 116, 144, 0.18)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Acrylic A-Frame Panel Outline -->
+          <rect x="30" y="24" width="1060" height="632" rx="14" fill="url(#acrylicGrad)" stroke="#475569" stroke-width="2" />
+          <!-- Frame Mounting Brackets -->
+          <rect x="18" y="34" width="14" height="612" rx="3" fill="#334155" stroke="#64748b" stroke-width="1" />
+          <rect x="1088" y="34" width="14" height="612" rx="3" fill="#334155" stroke="#64748b" stroke-width="1" />
+          <!-- Engraved Title -->
+          <text x="560" y="64" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="700" letter-spacing="3" opacity="0.9">
+            ECA 2 PROJECT — AC LAB TRAINER
+          </text>
+          <text x="560" y="84" text-anchor="middle" fill="#64748b" font-size="11" font-family="JetBrains Mono" letter-spacing="1.5">
+            BACK/FRONT WIRING SCHEMATIC · #16 AWG STRANDED · SEPARATED 24 VDC &amp; 220 VAC RAILS
+          </text>
+
+          <!-- Subtle Column Dividers -->
+          <line x1="470" y1="100" x2="470" y2="635" stroke="#334155" stroke-dasharray="6 6" stroke-width="1.5" />
+          <text x="250" y="114" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1">
+            LEFT COLUMN — PROTECTION, INDICATORS &amp; BUTTONS
+          </text>
+          <text x="775" y="114" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1">
+            RIGHT COLUMN — 14-PIN MY4N RELAYS &amp; TERMINAL BLOCKS
+          </text>
+
+          <!-- DIN Rails -->
+          <!-- MCB Short DIN Rail -->
+          <rect x="130" y="175" width="240" height="22" rx="2" fill="url(#dinGrad)" stroke="#1e293b" stroke-width="1" />
+          <text x="360" y="170" text-anchor="end" fill="#64748b" font-size="9" font-family="JetBrains Mono">DIN RAIL (SHORT)</text>
+
+          <!-- Relay DIN Rail -->
+          <rect x="505" y="245" width="540" height="24" rx="2" fill="url(#dinGrad)" stroke="#1e293b" stroke-width="1" />
+          <text x="1040" y="238" text-anchor="end" fill="#64748b" font-size="9" font-family="JetBrains Mono">DIN RAIL (MY4N SOCKETS)</text>
+
+          <!-- WIRE LAYER (Rendered underneath components for clean look) -->
+          <g id="wire-layer"></g>
+
+          <!-- COMPONENT LAYER -->
+          <g id="component-layer"></g>
+
+          <!-- CABLE CLAMP / ZIP-TIE ANCHOR LAYER -->
+          <g id="clamp-layer"></g>
+        </svg>
+      </div>
+
+      <!-- Compact Color Legend Footer -->
+      <div class="px-4 py-2 border-t border-slate-800 bg-slate-900/90 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-400">
+        <span class="font-semibold text-slate-300">Wire Color Code:</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-red-500 inline-block"></span> 24 VDC + (Live)</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-slate-950 border border-slate-400 inline-block"></span> 24 VDC – (Common)</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-amber-600 inline-block"></span> 220 VAC L (Line)</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-blue-500 inline-block"></span> 220 VAC N (Neutral)</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-yellow-400 inline-block"></span> PB Signal / Lamp Trigger</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-purple-400 inline-block"></span> Relay Coil Trigger</span>
+        <span class="flex items-center gap-1.5"><span class="w-4 h-1 rounded bg-emerald-400 inline-block"></span> PE / Chassis Ground</span>
+      </div>
+    </div>
+
+    <!-- Right Sidebar Inspector -->
+    <aside class="w-full lg:w-80 xl:w-96 border-t lg:border-t-0 lg:border-l border-slate-800 bg-slate-900/95 flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-xs uppercase tracking-wider font-semibold text-sky-400">Component &amp; Net Inspector</h2>
+        <button id="btn-clear-selection" class="text-[11px] text-slate-400 hover:text-white">Reset</button>
+      </div>
+
+      <div id="inspector-content" class="p-4 space-y-4 overflow-y-auto flex-1 text-sm">
+        <div class="p-3.5 rounded-lg bg-slate-800/60 border border-slate-700/80 text-slate-300 text-xs leading-relaxed">
+          <p class="font-semibold text-white mb-1">How to use this schematic:</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-400">
+            <li><strong class="text-slate-200">Click or hover</strong> any MCB, lamp, LED, push button, relay, terminal block, or wire to highlight its connected net.</li>
+            <li>Use the <strong class="text-slate-200">Layer filters</strong> above to isolate 24 VDC, 220 VAC, Push Buttons, or Relay Coils.</li>
+            <li>Toggle <strong class="text-slate-200">Cable Clamps</strong> to see recommended zip-tie / P-clip strain-relief points.</li>
+            <li>Step through <strong class="text-slate-200">Build Mode (Steps 1–6)</strong> to wire the trainer safely one rail at a time.</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800 text-xs">
+          <div class="font-semibold text-slate-200 mb-2">14-Pin MY4N Relay Pinout Quick Ref</div>
+          <div class="grid grid-cols-2 gap-2 font-mono-tech text-[11px]">
+            <div class="px-2 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300">Coil: 13 &amp; 14</div>
+            <div class="px-2 py-1 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300">COM: 9, 10, 11, 12</div>
+            <div class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">NO: 5, 6, 7, 8</div>
+            <div class="px-2 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300">NC: 1, 2, 3, 4</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ECA 2 AC LAB TRAINER — DATA MODEL (Components, Wires, Clamps, Build Steps)
+     * =========================================================================
+     */
+
+    const COMPONENTS = [
+      // LEFT COLUMN: MCB
+      {
+        id: 'MCB',
+        name: '2-Pole Circuit Breaker (MCB)',
+        voltage: '220 VAC · Main Protection',
+        type: 'mcb',
+        x: 195, y: 135, w: 110, h: 98,
+        pinout: [
+          'L IN (Top Left) — 220 VAC Supply Line',
+          'N IN (Top Right) — 220 VAC Supply Neutral',
+          'L OUT (Bottom Left) → TB2 Pin 2 (220V L)',
+          'N OUT (Bottom Right) → TB2 Pin 1 (220V N)'
+        ],
+        note: 'Acts as the main disconnect for the 220 VAC rail. Always switch OFF before touching relay contacts or jumpers.'
+      },
+
+      // LEFT COLUMN: Upper-middle row — 3x 220 VAC Indicator Lamps
+      {
+        id: 'LAMP_R',
+        name: 'Red Indicator Lamp (220 VAC)',
+        voltage: '220 VAC (Filament/Lamp)',
+        type: 'lamp',
+        color: '#ef4444',
+        label: 'L-R 220V',
+        cx: 135, cy: 310, r: 28,
+        pinout: ['X1 (L): Switched 220 VAC Line → TB2 Pin 4', 'X2 (N): Common Neutral (Blue) → TB2 Pin 1'],
+        note: '22mm panel lamp rated for 220 VAC. Do NOT connect to 24 VDC.'
+      },
+      {
+        id: 'LAMP_G',
+        name: 'Green Indicator Lamp (220 VAC)',
+        voltage: '220 VAC (Filament/Lamp)',
+        type: 'lamp',
+        color: '#22c55e',
+        label: 'L-G 220V',
+        cx: 250, cy: 310, r: 28,
+        pinout: ['X1 (L): Switched 220 VAC Line → TB2 Pin 3', 'X2 (N): Common Neutral (Blue) → TB2 Pin 1'],
+        note: '22mm panel lamp rated for 220 VAC.'
+      },
+      {
+        id: 'LAMP_Y',
+        name: 'Yellow Indicator Lamp (220 VAC)',
+        voltage: '220 VAC (Filament/Lamp)',
+        type: 'lamp',
+        color: '#eab308',
+        label: 'L-Y 220V',
+        cx: 365, cy: 310, r: 28,
+        pinout: ['X1 (L): Switched 220 VAC Line → TB2 Pin 5', 'X2 (N): Common Neutral (Blue) → TB2 Pin 1'],
+        note: '22mm panel lamp rated for 220 VAC.'
+      },
+
+      // LEFT COLUMN: Lower-middle row — 3x 24 VDC LED Indicator Lights
+      {
+        id: 'LED_R',
+        name: 'Red LED Indicator (24 VDC)',
+        voltage: '24 VDC (LED)',
+        type: 'led',
+        color: '#f87171',
+        label: 'LED-R 24V',
+        cx: 135, cy: 425, r: 24,
+        pinout: ['+ (Anode): Switched 24 VDC → TB1 Pin 4', '– (Cathode): Common 0V (Black) → TB1 Pin 1'],
+        note: '22mm LED indicator rated for 24 VDC. Connecting 220 VAC will destroy it immediately.'
+      },
+      {
+        id: 'LED_G',
+        name: 'Green LED Indicator (24 VDC)',
+        voltage: '24 VDC (LED)',
+        type: 'led',
+        color: '#4ade80',
+        label: 'LED-G 24V',
+        cx: 250, cy: 425, r: 24,
+        pinout: ['+ (Anode): Switched 24 VDC → TB1 Pin 3', '– (Cathode): Common 0V (Black) → TB1 Pin 1'],
+        note: '22mm LED indicator rated for 24 VDC.'
+      },
+      {
+        id: 'LED_Y',
+        name: 'Yellow LED Indicator (24 VDC)',
+        voltage: '24 VDC (LED)',
+        type: 'led',
+        color: '#facc15',
+        label: 'LED-Y 24V',
+        cx: 365, cy: 425, r: 24,
+        pinout: ['+ (Anode): Switched 24 VDC → TB1 Pin 5', '– (Cathode): Common 0V (Black) → TB1 Pin 1'],
+        note: '22mm LED indicator rated for 24 VDC.'
+      },
+
+      // LEFT COLUMN: Bottom row — 3x 25mm Push Buttons (1NO + 1NC)
+      {
+        id: 'PB_R',
+        name: 'Red Push Button (25mm · 1NO+1NC)',
+        voltage: 'Control Contact (Spring Return)',
+        type: 'pb',
+        color: '#dc2626',
+        label: 'PB-R',
+        cx: 135, cy: 550, r: 26,
+        pinout: ['NO (3-4): Normally Open contact', 'NC (1-2): Normally Closed (typical Stop)', 'Common bridged → TB3 Pin 1'],
+        note: 'PB25 1NO+1NC spring-return button. Leave unused screw terminals accessible for lab patching.'
+      },
+      {
+        id: 'PB_G',
+        name: 'Green Push Button (25mm · 1NO+1NC)',
+        voltage: 'Control Contact (Spring Return)',
+        type: 'pb',
+        color: '#16a34a',
+        label: 'PB-G',
+        cx: 250, cy: 550, r: 26,
+        pinout: ['NO (3-4): Normally Open (typical Start)', 'NC (1-2): Normally Closed contact', 'Common bridged → TB3 Pin 2'],
+        note: 'PB25 1NO+1NC spring-return button.'
+      },
+      {
+        id: 'PB_Y',
+        name: 'Yellow Push Button (25mm · 1NO+1NC)',
+        voltage: 'Control Contact (Spring Return)',
+        type: 'pb',
+        color: '#ca8a04',
+        label: 'PB-Y',
+        cx: 365, cy: 550, r: 26,
+        pinout: ['NO (3-4): Normally Open contact', 'NC (1-2): Normally Closed contact', 'Common bridged → TB3 Pin 3'],
+        note: 'PB25 1NO+1NC spring-return button.'
+      },
+
+      // RIGHT COLUMN: 4x 14-Pin MY4N Relays on DIN Bases
+      {
+        id: 'R1',
+        name: 'Relay R1 (MY4N · 14-Pin)',
+        voltage: '24 VDC Coil',
+        type: 'relay',
+        coilType: '24 VDC',
+        accent: '#38bdf8',
+        x: 525, y: 185, w: 105, h: 155,
+        pinout: [
+          'Pin 14 (+): Coil Trigger → TB4 Pin 1',
+          'Pin 13 (–): Coil Common → TB1 Pin 1 (24V–)',
+          'Pins 9–12: Common (COM)',
+          'Pins 5–8: Normally Open (NO)',
+          'Pins 1–4: Normally Closed (NC)'
+        ],
+        note: 'Check polarity on clear housing before daisy-chaining if built-in LED is fitted.'
+      },
+      {
+        id: 'R2',
+        name: 'Relay R2 (MY4N · 14-Pin)',
+        voltage: '24 VDC Coil',
+        type: 'relay',
+        coilType: '24 VDC',
+        accent: '#38bdf8',
+        x: 660, y: 185, w: 105, h: 155,
+        pinout: [
+          'Pin 14 (+): Coil Trigger → TB4 Pin 2',
+          'Pin 13 (–): Coil Common → TB1 Pin 1 (24V–)',
+          'Pins 9–12: Common (COM)',
+          'Pins 5–8: Normally Open (NO)',
+          'Pins 1–4: Normally Closed (NC)'
+        ],
+        note: '24 VDC coil relay. Contact pins 1–12 remain open on the socket for easy lab jumpering.'
+      },
+      {
+        id: 'R3',
+        name: 'Relay R3 (MY4N · 14-Pin)',
+        voltage: '220 VAC Coil',
+        type: 'relay',
+        coilType: '220 VAC',
+        accent: '#f97316',
+        x: 795, y: 185, w: 105, h: 155,
+        pinout: [
+          'Pin 13 (L): Coil Trigger → TB4 Pin 3',
+          'Pin 14 (N): Coil Neutral → TB2 Pin 1 (220V N)',
+          'Pins 9–12: Common (COM)',
+          'Pins 5–8: Normally Open (NO)',
+          'Pins 1–4: Normally Closed (NC)'
+        ],
+        note: '220 VAC coil relay. Do NOT connect 24 VDC to coil; keep separate from R1/R2 commons.'
+      },
+      {
+        id: 'R4',
+        name: 'Relay R4 (MY4N · 14-Pin)',
+        voltage: '220 VAC Coil',
+        type: 'relay',
+        coilType: '220 VAC',
+        accent: '#f97316',
+        x: 930, y: 185, w: 105, h: 155,
+        pinout: [
+          'Pin 13 (L): Coil Trigger → TB4 Pin 4',
+          'Pin 14 (N): Coil Neutral → TB2 Pin 1 (220V N)',
+          'Pins 9–12: Common (COM)',
+          'Pins 5–8: Normally Open (NO)',
+          'Pins 1–4: Normally Closed (NC)'
+        ],
+        note: '220 VAC coil relay. Contacts rated for AC control circuits.'
+      },
+
+      // RIGHT COLUMN: 4x 5-Pin Terminal Blocks
+      {
+        id: 'TB1',
+        name: 'TB1 — 24 VDC Power & LEDs',
+        voltage: '24 VDC · 5-Pin (10–15A)',
+        type: 'tb',
+        accent: '#ef4444',
+        x: 515, y: 495, w: 118, h: 92,
+        pins: ['24V–', '24V+', 'LED-G', 'LED-R', 'LED-Y'],
+        pinout: [
+          'Pin 1: 24V– Common (LEDs + R1/R2 Pin 13)',
+          'Pin 2: 24V+ External Supply Input',
+          'Pin 3: Green 24V LED (+)',
+          'Pin 4: Red 24V LED (+)',
+          'Pin 5: Yellow 24V LED (+)'
+        ],
+        note: 'Dedicated 24 VDC distribution block. Keep physically clear of TB2 (220 VAC).'
+      },
+      {
+        id: 'TB2',
+        name: 'TB2 — 220 VAC Power & Lamps',
+        voltage: '220 VAC · 5-Pin (10–15A)',
+        type: 'tb',
+        accent: '#3b82f6',
+        x: 653, y: 495, w: 118, h: 92,
+        pins: ['N', 'L', 'L-G', 'L-R', 'L-Y'],
+        pinout: [
+          'Pin 1: 220V N Common (Lamps + R3/R4 Pin 14)',
+          'Pin 2: 220V L Live Input (from MCB L OUT)',
+          'Pin 3: Green 220V Lamp (L)',
+          'Pin 4: Red 220V Lamp (L)',
+          'Pin 5: Yellow 220V Lamp (L)'
+        ],
+        note: 'Dedicated 220 VAC distribution block fed directly from the 2-pole MCB.'
+      },
+      {
+        id: 'TB3',
+        name: 'TB3 — Push Button Commons',
+        voltage: 'Control Signals · 5-Pin (10–15A)',
+        type: 'tb',
+        accent: '#eab308',
+        x: 791, y: 495, w: 118, h: 92,
+        pins: ['PB-R', 'PB-G', 'PB-Y', 'COM', 'SPR'],
+        pinout: [
+          'Pin 1: Red Push Button (NO/NC return)',
+          'Pin 2: Green Push Button (NO/NC return)',
+          'Pin 3: Yellow Push Button (NO/NC return)',
+          'Pin 4: Shared PB Input Common',
+          'Pin 5: Spare'
+        ],
+        note: 'Routes push-button signal leads cleanly across the acrylic panel to the right column.'
+      },
+      {
+        id: 'TB4',
+        name: 'TB4 — Relay Coils & PE Ground',
+        voltage: 'Mixed Triggers · 5-Pin (10–15A)',
+        type: 'tb',
+        accent: '#a855f7',
+        x: 929, y: 495, w: 118, h: 92,
+        pins: ['R1+', 'R2+', 'R3L', 'R4L', 'PE'],
+        pinout: [
+          'Pin 1: R1 (24 VDC) Coil + (Pin 14)',
+          'Pin 2: R2 (24 VDC) Coil + (Pin 14)',
+          'Pin 3: R3 (220 VAC) Coil L (Pin 13)',
+          'Pin 4: R4 (220 VAC) Coil L (Pin 13)',
+          'Pin 5: Chassis / Protective Earth (PE)'
+        ],
+        note: 'Brings all 4 relay coil trigger pins down to terminal level for fast patching.'
+      }
+    ];
+
+    /**
+     * Orthogonal / cleanly routed SVG wires
+     * layer: 'dc24' | 'ac220' | 'pb' | 'coil'
+     * step: 1..6 (for Build Mode walkthrough)
+     */
+    const WIRES = [
+      // STEP 1: MCB -> TB2 (220 VAC Main Feed)
+      {
+        id: 'W_MCB_L', label: 'MCB L OUT → TB2 Pin 2 (220V L)',
+        layer: 'ac220', step: 1, color: '#d97706', width: 3.5,
+        nets: ['MCB', 'TB2'],
+        d: 'M 222 233 L 222 255 L 482 255 L 482 470 L 688 470 L 688 495'
+      },
+      {
+        id: 'W_MCB_N', label: 'MCB N OUT → TB2 Pin 1 (220V N)',
+        layer: 'ac220', step: 1, color: '#3b82f6', width: 3.5,
+        nets: ['MCB', 'TB2'],
+        d: 'M 278 233 L 278 248 L 490 248 L 490 462 L 664 462 L 664 495'
+      },
+
+      // STEP 2: 220 VAC Neutral Daisy-Chain (Lamps + R3/R4 Pin 14)
+      {
+        id: 'W_N_LAMPS', label: 'TB2 Pin 1 (220V N) → 220V Lamps (X2 Daisy-Chain)',
+        layer: 'ac220', step: 2, color: '#3b82f6', width: 3,
+        nets: ['TB2', 'LAMP_R', 'LAMP_G', 'LAMP_Y'],
+        d: 'M 664 495 L 664 452 L 455 452 L 455 344 L 135 344 L 135 338 M 250 344 L 250 338 M 365 344 L 365 338'
+      },
+      {
+        id: 'W_N_R34', label: 'TB2 Pin 1 (220V N) → R3 & R4 Coil Pin 14',
+        layer: 'ac220', step: 2, color: '#3b82f6', width: 3,
+        nets: ['TB2', 'R3', 'R4'],
+        d: 'M 664 462 L 664 405 L 820 405 L 820 340 M 820 405 L 955 405 L 955 340'
+      },
+
+      // STEP 3: 24 VDC Common (0V / Black) Daisy-Chain (LEDs + R1/R2 Pin 13)
+      {
+        id: 'W_DC_COM_LEDS', label: 'TB1 Pin 1 (24V–) → 24V LEDs (– Daisy-Chain)',
+        layer: 'dc24', step: 3, color: '#94a3b8', dash: '', width: 3,
+        nets: ['TB1', 'LED_R', 'LED_G', 'LED_Y'],
+        d: 'M 526 495 L 526 442 L 444 442 L 444 458 L 135 458 L 135 449 M 250 458 L 250 449 M 365 458 L 365 449'
+      },
+      {
+        id: 'W_DC_COM_R12', label: 'TB1 Pin 1 (24V–) → R1 & R2 Coil Pin 13',
+        layer: 'dc24', step: 3, color: '#94a3b8', width: 3,
+        nets: ['TB1', 'R1', 'R2'],
+        d: 'M 526 442 L 526 392 L 550 392 L 550 340 M 550 392 L 685 392 L 685 340'
+      },
+
+      // STEP 4: Indicator Feeds (220V Lamps → TB2, 24V LEDs → TB1)
+      {
+        id: 'W_LAMP_G', label: 'Green 220V Lamp (X1) → TB2 Pin 3',
+        layer: 'ac220', step: 4, color: '#d97706', width: 2.5,
+        nets: ['LAMP_G', 'TB2'],
+        d: 'M 250 282 L 250 272 L 464 272 L 464 478 L 712 478 L 712 495'
+      },
+      {
+        id: 'W_LAMP_R', label: 'Red 220V Lamp (X1) → TB2 Pin 4',
+        layer: 'ac220', step: 4, color: '#f59e0b', width: 2.5,
+        nets: ['LAMP_R', 'TB2'],
+        d: 'M 135 282 L 135 266 L 472 266 L 472 484 L 736 484 L 736 495'
+      },
+      {
+        id: 'W_LAMP_Y', label: 'Yellow 220V Lamp (X1) → TB2 Pin 5',
+        layer: 'ac220', step: 4, color: '#ea580c', width: 2.5,
+        nets: ['LAMP_Y', 'TB2'],
+        d: 'M 365 282 L 365 278 L 456 278 L 456 472 L 760 472 L 760 495'
+      },
+      {
+        id: 'W_LED_G', label: 'Green 24V LED (+) → TB1 Pin 3',
+        layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
+        nets: ['LED_G', 'TB1'],
+        d: 'M 250 401 L 250 388 L 434 388 L 434 480 L 574 480 L 574 495'
+      },
+      {
+        id: 'W_LED_R', label: 'Red 24V LED (+) → TB1 Pin 4',
+        layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
+        nets: ['LED_R', 'TB1'],
+        d: 'M 135 401 L 135 380 L 426 380 L 426 486 L 598 486 L 598 495'
+      },
+      {
+        id: 'W_LED_Y', label: 'Yellow 24V LED (+) → TB1 Pin 5',
+        layer: 'dc24', step: 4, color: '#ef4444', width: 2.5,
+        nets: ['LED_Y', 'TB1'],
+        d: 'M 365 401 L 365 394 L 442 394 L 442 474 L 622 474 L 622 495'
+      },
+
+      // STEP 5: Push Button Signal Harness → TB3
+      {
+        id: 'W_PB_R', label: 'Red Push Button → TB3 Pin 1',
+        layer: 'pb', step: 5, color: '#facc15', width: 2.5,
+        nets: ['PB_R', 'TB3'],
+        d: 'M 135 576 L 135 612 L 802 612 L 802 587'
+      },
+      {
+        id: 'W_PB_G', label: 'Green Push Button → TB3 Pin 2',
+        layer: 'pb', step: 5, color: '#fde047', width: 2.5,
+        nets: ['PB_G', 'TB3'],
+        d: 'M 250 576 L 250 620 L 826 620 L 826 587'
+      },
+      {
+        id: 'W_PB_Y', label: 'Yellow Push Button → TB3 Pin 3',
+        layer: 'pb', step: 5, color: '#eab308', width: 2.5,
+        nets: ['PB_Y', 'TB3'],
+        d: 'M 365 576 L 365 628 L 850 628 L 850 587'
+      },
+
+      // STEP 6: Relay Coil Trigger Inputs (R1–R4) → TB4 & PE Ground
+      {
+        id: 'W_COIL_R1', label: 'R1 Coil Pin 14 (+) → TB4 Pin 1',
+        layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
+        nets: ['R1', 'TB4'],
+        d: 'M 580 340 L 580 422 L 940 422 L 940 495'
+      },
+      {
+        id: 'W_COIL_R2', label: 'R2 Coil Pin 14 (+) → TB4 Pin 2',
+        layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
+        nets: ['R2', 'TB4'],
+        d: 'M 715 340 L 715 430 L 964 430 L 964 495'
+      },
+      {
+        id: 'W_COIL_R3', label: 'R3 Coil Pin 13 (L) → TB4 Pin 3',
+        layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
+        nets: ['R3', 'TB4'],
+        d: 'M 870 340 L 870 438 L 988 438 L 988 495'
+      },
+      {
+        id: 'W_COIL_R4', label: 'R4 Coil Pin 13 (L) → TB4 Pin 4',
+        layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
+        nets: ['R4', 'TB4'],
+        d: 'M 1005 340 L 1005 446 L 1012 446 L 1012 495'
+      },
+      {
+        id: 'W_PE', label: 'PE Chassis Ground → TB4 Pin 5',
+        layer: 'pb', step: 6, color: '#34d399', width: 2.5,
+        nets: ['TB4'],
+        d: 'M 1036 587 L 1036 620 L 1082 620'
+      }
+    ];
+
+    /**
+     * Cable Clamp / Zip-Tie Anchor Points for strain relief
+     */
+    const CLAMPS = [
+      { x: 482, y: 315, label: 'Trunk Clamp A — 220 VAC Vertical Drop' },
+      { x: 444, y: 420, label: 'Trunk Clamp B — 24 VDC / LED Harness' },
+      { x: 472, y: 474, label: 'Lower Bend Clamp — Before TB1/TB2' },
+      { x: 250, y: 344, label: 'Lamp Bus Tie — Neutral Daisy-Chain' },
+      { x: 250, y: 458, label: 'LED Bus Tie — 24V– Common' },
+      { x: 560, y: 620, label: 'PB Harness Clamp — Under Terminal Blocks' },
+      { x: 750, y: 426, label: 'Relay Coil Bundle Clamp — R1–R4' }
+    ];
+
+    /**
+     * 6-Step Guided Build Mode Walkthrough
+     */
+    const BUILD_STEPS = [
+      {
+        step: 1,
+        title: 'Step 1 of 6: MCB → TB2 (220 VAC Main Feed)',
+        desc: 'Run #16 AWG Brown/Amber (L) from MCB L OUT to TB2 Pin 2, and Blue (N) from MCB N OUT to TB2 Pin 1. Keep MCB switched OFF.'
+      },
+      {
+        step: 2,
+        title: 'Step 2 of 6: 220 VAC Neutral Daisy-Chain',
+        desc: 'From TB2 Pin 1 (N), daisy-chain Blue wire to X2 on all three 220 VAC lamps and to Pin 14 (N) of relays R3 and R4.'
+      },
+      {
+        step: 3,
+        title: 'Step 3 of 6: 24 VDC Common (0V) Daisy-Chain',
+        desc: 'From TB1 Pin 1 (24V–), daisy-chain Black/Slate wire to the (–) terminal on all three 24 VDC LEDs and Pin 13 (–) of R1 and R2.'
+      },
+      {
+        step: 4,
+        title: 'Step 4 of 6: Lamp & LED Individual Feeds',
+        desc: 'Connect each 220 VAC lamp X1 to TB2 Pins 3–5, and each 24 VDC LED (+) to TB1 Pins 3–5. Add zip-tie clamps along the vertical trunk.'
+      },
+      {
+        step: 5,
+        title: 'Step 5 of 6: Push Button Signal Harness → TB3',
+        desc: 'Route Yellow/control wires from the Red, Green, and Yellow 25mm push buttons along the bottom edge to TB3 Pins 1–3. Clamp at the base.'
+      },
+      {
+        step: 6,
+        title: 'Step 6 of 6: Relay Coil Triggers → TB4 & PE Ground',
+        desc: 'Bring R1/R2 Pin 14 (+) and R3/R4 Pin 13 (L) down to TB4 Pins 1–4. Bond chassis ground (PE) to TB4 Pin 5. Inspect all clamps before testing!'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE & RENDERING
+     * =========================================================================
+     */
+    let activeLayer = 'all';
+    let showClamps = true;
+    let currentStep = 0; // 0 = overview
+    let selectedComponentId = null;
+
+    const wireLayerEl = document.getElementById('wire-layer');
+    const compLayerEl = document.getElementById('component-layer');
+    const clampLayerEl = document.getElementById('clamp-layer');
+    const inspectorEl = document.getElementById('inspector-content');
+
+    function createSVGEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    function renderWires() {
+      wireLayerEl.innerHTML = '';
+      WIRES.forEach(w => {
+        const path = createSVGEl('path', {
+          d: w.d,
+          stroke: w.color,
+          'stroke-width': w.width || 2.8,
+          class: 'wire-path',
+          'data-id': w.id,
+          'data-layer': w.layer,
+          'data-step': w.step
+        });
+        if (w.dash) path.setAttribute('stroke-dasharray', w.dash);
+
+        path.addEventListener('mouseenter', () => highlightWire(w));
+        path.addEventListener('mouseleave', () => applyFilters());
+        path.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showWireInspector(w);
+          highlightWire(w);
+        });
+        wireLayerEl.appendChild(path);
+      });
+    }
+
+    function renderComponents() {
+      compLayerEl.innerHTML = '';
+      COMPONENTS.forEach(c => {
+        const g = createSVGEl('g', {
+          class: 'comp-node',
+          'data-id': c.id
+        });
+
+        if (c.type === 'mcb') {
+          g.appendChild(createSVGEl('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2
+          }));
+          // Divider for 2 poles
+          g.appendChild(createSVGEl('line', {
+            x1: c.x + c.w / 2, y1: c.y, x2: c.x + c.w / 2, y2: c.y + c.h,
+            stroke: '#94a3b8', 'stroke-width': 1.5
+          }));
+          // Toggle switch bar
+          g.appendChild(createSVGEl('rect', {
+            x: c.x + 14, y: c.y + 42, width: c.w - 28, height: 18, rx: 3,
+            fill: '#334155', stroke: '#0f172a', 'stroke-width': 1
+          }));
+          const title = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 24, 'text-anchor': 'middle',
+            fill: '#0f172a', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          });
+          title.textContent = '2P MCB';
+          g.appendChild(title);
+
+          // Terminals L / N labels
+          [['L', c.x + 27], ['N', c.x + 82]].forEach(([lbl, tx]) => {
+            g.appendChild(createSVGEl('circle', { cx: tx, cy: c.y + c.h - 10, r: 5, fill: '#1e293b' }));
+            const t = createSVGEl('text', {
+              x: tx, y: c.y + c.h - 20, 'text-anchor': 'middle',
+              fill: '#334155', 'font-size': 9, 'font-weight': 700
+            });
+            t.textContent = lbl;
+            g.appendChild(t);
+          });
+        } else if (c.type === 'lamp' || c.type === 'led' || c.type === 'pb') {
+          // Outer bezel
+          g.appendChild(createSVGEl('circle', {
+            cx: c.cx, cy: c.cy, r: c.r + 6,
+            fill: '#1e293b', stroke: c.type === 'pb' ? '#cbd5e1' : '#475569', 'stroke-width': c.type === 'pb' ? 2.5 : 2
+          }));
+          // Lens / Cap
+          g.appendChild(createSVGEl('circle', {
+            cx: c.cx, cy: c.cy, r: c.r,
+            fill: c.color, stroke: '#0f172a', 'stroke-width': 1.5,
+            opacity: c.type === 'lamp' ? 0.92 : 0.95
+          }));
+          // Specular highlight
+          g.appendChild(createSVGEl('circle', {
+            cx: c.cx - c.r * 0.25, cy: c.cy - c.r * 0.25, r: c.r * 0.28,
+            fill: 'rgba(255,255,255,0.28)'
+          }));
+          const lbl = createSVGEl('text', {
+            x: c.cx, y: c.cy + c.r + 22, 'text-anchor': 'middle',
+            fill: '#cbd5e1', 'font-size': 10, 'font-family': 'JetBrains Mono', 'font-weight': 600
+          });
+          lbl.textContent = c.label;
+          g.appendChild(lbl);
+        } else if (c.type === 'relay') {
+          // Socket base
+          g.appendChild(createSVGEl('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
+            fill: '#1e293b', stroke: '#475569', 'stroke-width': 2
+          }));
+          // Transparent relay casing
+          g.appendChild(createSVGEl('rect', {
+            x: c.x + 12, y: c.y + 30, width: c.w - 24, height: c.h - 60, rx: 4,
+            fill: 'url(#relayGlass)', stroke: c.accent, 'stroke-width': 1.8
+          }));
+          // Title
+          const rTitle = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 19, 'text-anchor': 'middle',
+            fill: '#f8fafc', 'font-size': 12, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          });
+          rTitle.textContent = c.id;
+          g.appendChild(rTitle);
+
+          // Coil rating badge
+          const rVolt = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 72, 'text-anchor': 'middle',
+            fill: c.accent, 'font-size': 10, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          });
+          rVolt.textContent = c.coilType;
+          g.appendChild(rVolt);
+
+          const rSub = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 88, 'text-anchor': 'middle',
+            fill: '#cbd5e1', 'font-size': 9, 'font-family': 'JetBrains Mono'
+          });
+          rSub.textContent = '14-PIN MY4N';
+          g.appendChild(rSub);
+
+          // Bottom screw labels (13 / 14 coil)
+          const rCoilLbl = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + c.h - 10, 'text-anchor': 'middle',
+            fill: '#94a3b8', 'font-size': 8.5, 'font-family': 'JetBrains Mono'
+          });
+          rCoilLbl.textContent = '13 · COIL · 14';
+          g.appendChild(rCoilLbl);
+        } else if (c.type === 'tb') {
+          g.appendChild(createSVGEl('rect', {
+            x: c.x, y: c.y, width: c.w, height: c.h, rx: 5,
+            fill: '#1e293b', stroke: c.accent, 'stroke-width': 1.8
+          }));
+          const tbTitle = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 18, 'text-anchor': 'middle',
+            fill: '#f8fafc', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+          });
+          tbTitle.textContent = c.id;
+          g.appendChild(tbTitle);
+
+          // 5 screw terminals
+          c.pins.forEach((p, idx) => {
+            const px = c.x + 12 + idx * 23;
+            g.appendChild(createSVGEl('circle', {
+              cx: px, cy: c.y + 42, r: 6.5, fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': 1.2
+            }));
+            g.appendChild(createSVGEl('line', {
+              x1: px - 4, y1: c.y + 42, x2: px + 4, y2: c.y + 42,
+              stroke: '#64748b', 'stroke-width': 1.2
+            }));
+            const pText = createSVGEl('text', {
+              x: px, y: c.y + 66, 'text-anchor': 'middle',
+              fill: '#cbd5e1', 'font-size': 7.5, 'font-family': 'JetBrains Mono'
+            });
+            pText.textContent = p;
+            g.appendChild(pText);
+          });
+        }
+
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectComponent(c);
+        });
+        g.addEventListener('mouseenter', () => {
+          if (!selectedComponentId) highlightComponentNet(c.id);
+        });
+        g.addEventListener('mouseleave', () => {
+          if (!selectedComponentId) applyFilters();
+        });
+
+        compLayerEl.appendChild(g);
+      });
+    }
+
+    function renderClamps() {
+      clampLayerEl.innerHTML = '';
+      CLAMPS.forEach(cl => {
+        const g = createSVGEl('g', {
+          class: 'clamp-badge',
+          style: `cursor: help; display: ${showClamps ? 'inline' : 'none'};`
+        });
+        g.appendChild(createSVGEl('circle', {
+          cx: cl.x, cy: cl.y, r: 9,
+          fill: '#065f46', stroke: '#34d399', 'stroke-width': 1.8
+        }));
+        const icon = createSVGEl('text', {
+          x: cl.x, y: cl.y + 3.5, 'text-anchor': 'middle',
+          fill: '#d1fae5', 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+        });
+        icon.textContent = 'T';
+        g.appendChild(icon);
+
+        const title = createSVGEl('title');
+        title.textContent = cl.label + ' (Zip-Tie / P-Clip)';
+        g.appendChild(title);
+
+        clampLayerEl.appendChild(g);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTIVITY — LAYERS, BUILD MODE, HIGHLIGHTING & INSPECTOR
+     * =========================================================================
+     */
+    function applyFilters() {
+      const paths = wireLayerEl.querySelectorAll('.wire-path');
+      paths.forEach(p => {
+        const pLayer = p.getAttribute('data-layer');
+        const pStep = Number(p.getAttribute('data-step'));
+        p.classList.remove('wire-dimmed', 'wire-highlighted', 'wire-hidden');
+
+        // Layer filter
+        if (activeLayer !== 'all' && pLayer !== activeLayer) {
+          p.classList.add('wire-hidden');
+          return;
+        }
+        // Build step mode filter
+        if (currentStep > 0) {
+          if (pStep === currentStep) {
+            p.classList.add('wire-highlighted');
+          } else {
+            p.classList.add('wire-dimmed');
+          }
+        }
+      });
+
+      // Highlight selected component if any
+      compLayerEl.querySelectorAll('.comp-node').forEach(el => {
+        el.classList.toggle('comp-selected', el.getAttribute('data-id') === selectedComponentId);
+      });
+    }
+
+    function highlightWire(wire) {
+      wireLayerEl.querySelectorAll('.wire-path').forEach(p => {
+        if (p.getAttribute('data-id') === wire.id) {
+          p.classList.remove('wire-dimmed');
+          p.classList.add('wire-highlighted');
+        } else {
+          p.classList.add('wire-dimmed');
+        }
+      });
+    }
+
+    function highlightComponentNet(compId) {
+      const connectedIds = WIRES.filter(w => w.nets.includes(compId)).map(w => w.id);
+      wireLayerEl.querySelectorAll('.wire-path').forEach(p => {
+        if (connectedIds.includes(p.getAttribute('data-id'))) {
+          p.classList.remove('wire-dimmed');
+          p.classList.add('wire-highlighted');
+        } else {
+          p.classList.add('wire-dimmed');
+        }
+      });
+    }
+
+    function selectComponent(c) {
+      selectedComponentId = c.id;
+      applyFilters();
+      highlightComponentNet(c.id);
+
+      const connectedWires = WIRES.filter(w => w.nets.includes(c.id));
+      inspectorEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-lg bg-slate-800/80 border border-sky-500/40">
+            <div class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">${c.type.toUpperCase()}</div>
+            <h3 class="text-sm font-bold text-white mt-0.5">${c.name}</h3>
+            <div class="inline-block mt-2 px-2 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono-tech text-[11px] text-amber-300">
+              ${c.voltage}
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800">
+            <div class="text-xs font-semibold text-slate-200 mb-2">Terminal Pinout</div>
+            <ul class="space-y-1.5 font-mono-tech text-[11px] text-slate-300">
+              ${c.pinout.map(p => `<li class="flex items-start gap-2"><span class="text-sky-400">▸</span><span>${p}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800">
+            <div class="text-xs font-semibold text-slate-200 mb-2">Connected Wires (${connectedWires.length})</div>
+            ${connectedWires.length === 0
+              ? '<p class="text-xs text-slate-500">No pre-wired leads (patch as needed).</p>'
+              : `<ul class="space-y-1.5 text-xs text-slate-300">
+                  ${connectedWires.map(w => `
+                    <li class="flex items-center gap-2">
+                      <span class="w-3 h-1 rounded shrink-0" style="background:${w.color}"></span>
+                      <span>${w.label}</span>
+                    </li>
+                  `).join('')}
+                </ul>`
+            }
+          </div>
+
+          <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+            <strong>Note:</strong> ${c.note}
+          </div>
+        </div>
+      `;
+    }
+
+    function showWireInspector(w) {
+      selectedComponentId = null;
+      inspectorEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-lg bg-slate-800/80 border border-slate-600">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Wire Run · Step ${w.step}</div>
+            <h3 class="text-sm font-bold text-white mt-1 flex items-center gap-2">
+              <span class="w-4 h-1.5 rounded inline-block" style="background:${w.color}"></span>
+              ${w.label}
+            </h3>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+            <div><span class="text-slate-500">Spec:</span> #16 AWG Stranded Wire</div>
+            <div><span class="text-slate-500">Layer:</span> <span class="font-mono-tech uppercase text-sky-300">${w.layer}</span></div>
+            <div><span class="text-slate-500">Connected Nodes:</span> ${w.nets.join(' ↔ ')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Wire up toolbar buttons
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLayer = btn.getAttribute('data-layer');
+        document.querySelectorAll('.layer-btn').forEach(b => {
+          const isActive = b.getAttribute('data-layer') === activeLayer;
+          b.className = isActive
+            ? 'layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-sky-500 text-slate-950 transition flex items-center gap-1.5'
+            : 'layer-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-500 transition flex items-center gap-1.5';
+        });
+        applyFilters();
+      });
+    });
+
+    document.getElementById('toggle-clamps').addEventListener('click', () => {
+      showClamps = !showClamps;
+      document.getElementById('clamp-state').textContent = showClamps ? 'ON' : 'OFF';
+      clampLayerEl.querySelectorAll('.clamp-badge').forEach(el => {
+        el.style.display = showClamps ? 'inline' : 'none';
+      });
+    });
+
+    // Step-by-step Build Mode Controls
+    const stepIndicator = document.getElementById('step-indicator');
+    const stepInstruction = document.getElementById('step-instruction');
+    const btnPrev = document.getElementById('btn-prev-step');
+    const btnNext = document.getElementById('btn-next-step');
+    const btnExit = document.getElementById('btn-exit-step');
+
+    function updateStepUI() {
+      if (currentStep === 0) {
+        stepIndicator.textContent = 'Overview (All)';
+        stepInstruction.innerHTML = 'Click <strong>Next Step →</strong> for a guided 6-step wiring walkthrough, or click any component/wire to inspect its pinout and connected net.';
+        btnPrev.disabled = true;
+        btnNext.disabled = false;
+        btnExit.classList.add('hidden');
+      } else {
+        const s = BUILD_STEPS[currentStep - 1];
+        stepIndicator.textContent = `Step ${s.step} / 6`;
+        stepInstruction.innerHTML = `<strong class="text-sky-300">${s.title}:</strong> ${s.desc}`;
+        btnPrev.disabled = currentStep <= 1;
+        btnNext.disabled = currentStep >= BUILD_STEPS.length;
+        btnExit.classList.remove('hidden');
+      }
+      applyFilters();
+    }
+
+    btnNext.addEventListener('click', () => {
+      if (currentStep < BUILD_STEPS.length) {
+        currentStep++;
+        activeLayer = 'all';
+        updateStepUI();
+      }
+    });
+    btnPrev.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    });
+    btnExit.addEventListener('click', () => {
+      currentStep = 0;
+      updateStepUI();
+    });
+
+    document.getElementById('btn-clear-selection').addEventListener('click', () => {
+      selectedComponentId = null;
+      currentStep = 0;
+      updateStepUI();
+      applyFilters();
+    });
+
+    document.getElementById('trainer-svg').addEventListener('click', () => {
+      selectedComponentId = null;
+      applyFilters();
+    });
+
+    // Initialize
+    renderWires();
+    renderComponents();
+    renderClamps();
+    updateStepUI();
+  </script>
+</body>
+</html>
