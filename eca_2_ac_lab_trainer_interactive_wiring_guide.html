@@ -199,7 +199,7 @@
             LEFT COLUMN — PROTECTION, INDICATORS &amp; BUTTONS
           </text>
           <text x="775" y="114" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1">
-            RIGHT COLUMN — 14-PIN MY4N RELAYS &amp; TERMINAL BLOCKS
+            RIGHT COLUMN — 14-PIN DIN SOCKET RELAYS &amp; TERMINAL BLOCKS
           </text>
 
           <!-- DIN Rails -->
@@ -209,7 +209,7 @@
 
           <!-- Relay DIN Rail -->
           <rect x="505" y="245" width="540" height="24" rx="2" fill="url(#dinGrad)" stroke="#1e293b" stroke-width="1" />
-          <text x="1040" y="238" text-anchor="end" fill="#64748b" font-size="9" font-family="JetBrains Mono">DIN RAIL (MY4N SOCKETS)</text>
+          <text x="1040" y="238" text-anchor="end" fill="#64748b" font-size="9" font-family="JetBrains Mono">DIN RAIL (PYF14A-N SOCKETS)</text>
 
           <!-- WIRE LAYER (Rendered underneath components for clean look) -->
           <g id="wire-layer"></g>
@@ -259,18 +259,18 @@
             <li><strong class="text-slate-200">Click or hover</strong> any MCB, lamp, LED, push button, relay, terminal block, or wire to highlight its connected net.</li>
             <li>Use the <strong class="text-slate-200">Layer filters</strong> above to isolate 24 VDC, 220 VAC, Push Buttons, or Relay Coils.</li>
             <li>Toggle <strong class="text-slate-200">Cable Clamps</strong> to see recommended zip-tie / P-clip strain-relief points.</li>
-            <li>Use the <strong class="text-slate-200">View: FRONT/BACK</strong> toggle to switch to a genuine rear-face view — upright labels, rear sockets and holders, DIN clips, and behind-panel wiring looms (same live circuits, mirrored).</li>
+            <li>Use the <strong class="text-slate-200">View: FRONT/BACK</strong> toggle to switch to a genuine rear-face view — upright labels, plain socket backs and holders, and DIN clips. Wires land only on the front screws, so no wires are drawn on the back.</li>
             <li>Step through <strong class="text-slate-200">Build Mode (Steps 1–6)</strong> to wire the trainer safely one rail at a time.</li>
           </ul>
         </div>
 
         <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800 text-xs">
-          <div class="font-semibold text-slate-200 mb-2">14-Pin MY4N Relay Pinout Quick Ref</div>
+          <div class="font-semibold text-slate-200 mb-2">14-Pin DIN Socket Quick Ref (PYF14A-N)</div>
           <div class="grid grid-cols-2 gap-2 font-mono-tech text-[11px]">
-            <div class="px-2 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300">Coil: 13 &amp; 14</div>
-            <div class="px-2 py-1 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300">COM: 9, 10, 11, 12</div>
-            <div class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">NO: 5, 6, 7, 8</div>
-            <div class="px-2 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300">NC: 1, 2, 3, 4</div>
+            <div class="px-2 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300">Coil: A1 / A2 (13 / 14)</div>
+            <div class="px-2 py-1 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300">Pole 1: 11 COM · 12 NC · 14 NO</div>
+            <div class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Pole 2: 21 COM · 22 NC · 24 NO</div>
+            <div class="px-2 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300">Poles 3/4: 31·32·34 / 41·42·44</div>
           </div>
         </div>
       </div>
@@ -416,13 +416,14 @@
         accent: '#38bdf8',
         x: 525, y: 185, w: 105, h: 155,
         pinout: [
-          'Pin 14 (+): Coil Trigger → TB4 Pin 1',
-          'Pin 13 (–): Coil Common → TB1 Pin 1 (24V–)',
-          'Pins 9–12: Common (COM)',
-          'Pins 5–8: Normally Open (NO)',
-          'Pins 1–4: Normally Closed (NC)'
+          '11 / 12 / 14 — Pole 1 COM / NC / NO (front screw)',
+          '21 / 22 / 24 — Pole 2 COM / NC / NO (front screw)',
+          '31 / 32 / 34 — Pole 3 COM / NC / NO (front screw)',
+          '41 / 42 / 44 — Pole 4 COM / NC / NO (front screw)',
+          'A1 (13, −): Coil Common → TB1 Pin 1 (24V–)',
+          'A2 (14, +): Coil Trigger → TB4 Pin 1'
         ],
-        note: 'Check polarity on clear housing before daisy-chaining if built-in LED is fitted.'
+        note: 'Check polarity on clear housing before daisy-chaining if built-in LED is fitted. PYF14A-N style socket with front screw terminals; contact screws are left open for lab jumpering.'
       },
       {
         id: 'R2',
@@ -433,13 +434,14 @@
         accent: '#38bdf8',
         x: 660, y: 185, w: 105, h: 155,
         pinout: [
-          'Pin 14 (+): Coil Trigger → TB4 Pin 2',
-          'Pin 13 (–): Coil Common → TB1 Pin 1 (24V–)',
-          'Pins 9–12: Common (COM)',
-          'Pins 5–8: Normally Open (NO)',
-          'Pins 1–4: Normally Closed (NC)'
+          '11 / 12 / 14 — Pole 1 COM / NC / NO (front screw)',
+          '21 / 22 / 24 — Pole 2 COM / NC / NO (front screw)',
+          '31 / 32 / 34 — Pole 3 COM / NC / NO (front screw)',
+          '41 / 42 / 44 — Pole 4 COM / NC / NO (front screw)',
+          'A1 (13, −): Coil Common → TB1 Pin 1 (24V–)',
+          'A2 (14, +): Coil Trigger → TB4 Pin 2'
         ],
-        note: '24 VDC coil relay. Contact pins 1–12 remain open on the socket for easy lab jumpering.'
+        note: '24 VDC coil relay. PYF14A-N style socket with front screw terminals; contact screws are left open for lab jumpering.'
       },
       {
         id: 'R3',
@@ -450,13 +452,14 @@
         accent: '#f97316',
         x: 795, y: 185, w: 105, h: 155,
         pinout: [
-          'Pin 13 (L): Coil Trigger → TB4 Pin 3',
-          'Pin 14 (N): Coil Neutral → TB2 Pin 1 (220V N)',
-          'Pins 9–12: Common (COM)',
-          'Pins 5–8: Normally Open (NO)',
-          'Pins 1–4: Normally Closed (NC)'
+          '11 / 12 / 14 — Pole 1 COM / NC / NO (front screw)',
+          '21 / 22 / 24 — Pole 2 COM / NC / NO (front screw)',
+          '31 / 32 / 34 — Pole 3 COM / NC / NO (front screw)',
+          '41 / 42 / 44 — Pole 4 COM / NC / NO (front screw)',
+          'A1 (13, L): Coil Trigger → TB4 Pin 3',
+          'A2 (14, N): Coil Neutral → TB2 Pin 1'
         ],
-        note: '220 VAC coil relay. Do NOT connect 24 VDC to coil; keep separate from R1/R2 commons.'
+        note: '220 VAC coil relay. Do NOT connect 24 VDC to coil; keep separate from R1/R2 commons. PYF14A-N style socket with front screw terminals; contact screws are left open for lab jumpering.'
       },
       {
         id: 'R4',
@@ -467,13 +470,14 @@
         accent: '#f97316',
         x: 930, y: 185, w: 105, h: 155,
         pinout: [
-          'Pin 13 (L): Coil Trigger → TB4 Pin 4',
-          'Pin 14 (N): Coil Neutral → TB2 Pin 1 (220V N)',
-          'Pins 9–12: Common (COM)',
-          'Pins 5–8: Normally Open (NO)',
-          'Pins 1–4: Normally Closed (NC)'
+          '11 / 12 / 14 — Pole 1 COM / NC / NO (front screw)',
+          '21 / 22 / 24 — Pole 2 COM / NC / NO (front screw)',
+          '31 / 32 / 34 — Pole 3 COM / NC / NO (front screw)',
+          '41 / 42 / 44 — Pole 4 COM / NC / NO (front screw)',
+          'A1 (13, L): Coil Trigger → TB4 Pin 4',
+          'A2 (14, N): Coil Neutral → TB2 Pin 1'
         ],
-        note: '220 VAC coil relay. Contacts rated for AC control circuits.'
+        note: '220 VAC coil relay. Contacts rated for AC control circuits. PYF14A-N style socket with front screw terminals; contact screws are left open for lab jumpering.'
       },
 
       // RIGHT COLUMN: 4x 5-Pin Terminal Blocks
@@ -599,7 +603,7 @@
         d: 'M 664 525 L 664 452 L 455 452 L 455 344 L 135 344 L 135 338 M 250 344 L 250 338 M 365 344 L 365 338'
       },
       {
-        id: 'W_N_R34', label: 'TB2 Pin 1 (220V N) → R3 & R4 Coil Pin 14',
+        id: 'W_N_R34', label: 'TB2 Pin 1 (220V N) → R3 & R4 Coil A2 (14, N)',
         layer: 'ac220', step: 2, color: '#3b82f6', width: 3,
         nets: ['TB2', 'R3', 'R4'],
         d: 'M 664 462 L 664 405 L 820 405 L 820 340 M 820 405 L 955 405 L 955 340'
@@ -613,7 +617,7 @@
         d: 'M 526 525 L 526 442 L 444 442 L 444 458 L 135 458 L 135 449 M 250 458 L 250 449 M 365 458 L 365 449'
       },
       {
-        id: 'W_DC_COM_R12', label: 'TB1 Pin 1 (24V–) → R1 & R2 Coil Pin 13',
+        id: 'W_DC_COM_R12', label: 'TB1 Pin 1 (24V–) → R1 & R2 Coil A1 (13, −)',
         layer: 'dc24', step: 3, color: '#94a3b8', width: 3,
         nets: ['TB1', 'R1', 'R2'],
         d: 'M 526 442 L 526 392 L 550 392 L 550 340 M 550 392 L 685 392 L 685 340'
@@ -679,25 +683,25 @@
 
       // STEP 6: Relay Coil Trigger Inputs (R1–R4) → TB4 & PE Ground
       {
-        id: 'W_COIL_R1', label: 'R1 Coil Pin 14 (+) → TB4 Pin 1',
+        id: 'W_COIL_R1', label: 'R1 Coil A2 (14, +) → TB4 Pin 1',
         layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
         nets: ['R1', 'TB4'],
         d: 'M 580 340 L 580 422 L 940 422 L 940 525'
       },
       {
-        id: 'W_COIL_R2', label: 'R2 Coil Pin 14 (+) → TB4 Pin 2',
+        id: 'W_COIL_R2', label: 'R2 Coil A2 (14, +) → TB4 Pin 2',
         layer: 'coil', step: 6, color: '#c084fc', width: 2.6,
         nets: ['R2', 'TB4'],
         d: 'M 715 340 L 715 430 L 964 430 L 964 525'
       },
       {
-        id: 'W_COIL_R3', label: 'R3 Coil Pin 13 (L) → TB4 Pin 3',
+        id: 'W_COIL_R3', label: 'R3 Coil A1 (13, L) → TB4 Pin 3',
         layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
         nets: ['R3', 'TB4'],
         d: 'M 870 340 L 870 438 L 988 438 L 988 525'
       },
       {
-        id: 'W_COIL_R4', label: 'R4 Coil Pin 13 (L) → TB4 Pin 4',
+        id: 'W_COIL_R4', label: 'R4 Coil A1 (13, L) → TB4 Pin 4',
         layer: 'coil', step: 6, color: '#a855f7', width: 2.6,
         nets: ['R4', 'TB4'],
         d: 'M 1005 340 L 1005 446 L 1012 446 L 1012 525'
@@ -929,46 +933,101 @@
           lbl.textContent = c.label;
           g.appendChild(lbl);
         } else if (c.type === 'relay') {
-          // Socket base
+          // PYF14A-N style socket face: wires land on front screw terminals, relay plugged into the centre recess
           g.appendChild(createSVGEl('rect', {
             x: c.x, y: c.y, width: c.w, height: c.h, rx: 6,
             fill: '#1e293b', stroke: '#475569', 'stroke-width': 2
           }));
-          // Transparent relay casing
-          g.appendChild(createSVGEl('rect', {
-            x: c.x + 12, y: c.y + 30, width: c.w - 24, height: c.h - 60, rx: 4,
-            fill: 'url(#relayGlass)', stroke: c.accent, 'stroke-width': 1.8
-          }));
           // Title
           const rTitle = createSVGEl('text', {
-            x: c.x + c.w / 2, y: c.y + 19, 'text-anchor': 'middle',
+            x: c.x + c.w / 2, y: c.y + 18, 'text-anchor': 'middle',
             fill: '#f8fafc', 'font-size': 12, 'font-weight': 700, 'font-family': 'JetBrains Mono'
           });
           rTitle.textContent = c.id;
           g.appendChild(rTitle);
+          const rSub = createSVGEl('text', {
+            x: c.x + c.w / 2, y: c.y + 29, 'text-anchor': 'middle',
+            fill: '#94a3b8', 'font-size': 7.5, 'font-family': 'JetBrains Mono', 'letter-spacing': 0.5
+          });
+          rSub.textContent = 'PYF14A-N SOCKET';
+          g.appendChild(rSub);
 
-          // Coil rating badge
+          // Centre recessed slot area with the plugged-in relay body and its pin slots
+          g.appendChild(createSVGEl('rect', {
+            x: c.x + 34, y: c.y + 36, width: c.w - 68, height: 100, rx: 4,
+            fill: '#0f172a', stroke: '#475569', 'stroke-width': 1.2
+          }));
+          g.appendChild(createSVGEl('rect', {
+            x: c.x + 40, y: c.y + 48, width: c.w - 80, height: 76, rx: 3,
+            fill: '#1e293b', stroke: c.accent, 'stroke-width': 1.4
+          }));
+          [43, 58].forEach((dx) => {
+            for (let row = 0; row < 4; row++) {
+              g.appendChild(createSVGEl('rect', {
+                x: c.x + dx, y: c.y + 56 + row * 13, width: 4, height: 8,
+                fill: '#0f172a', stroke: '#64748b', 'stroke-width': 0.8
+              }));
+            }
+          });
           const rVolt = createSVGEl('text', {
-            x: c.x + c.w / 2, y: c.y + 72, 'text-anchor': 'middle',
-            fill: c.accent, 'font-size': 10, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+            x: c.x + c.w / 2, y: c.y + 133, 'text-anchor': 'middle',
+            fill: c.accent, 'font-size': 7.5, 'font-weight': 700, 'font-family': 'JetBrains Mono'
           });
           rVolt.textContent = c.coilType;
           g.appendChild(rVolt);
 
-          const rSub = createSVGEl('text', {
-            x: c.x + c.w / 2, y: c.y + 88, 'text-anchor': 'middle',
-            fill: '#cbd5e1', 'font-size': 9, 'font-family': 'JetBrains Mono'
+          // Contact screw banks on the left/right edges (DIN/IEC numbering), open for lab jumpering
+          const screwCircle = (sx, sy, stroke, cls) => {
+            g.appendChild(createSVGEl('circle', {
+              cx: sx, cy: sy, r: 6, fill: '#0f172a', stroke, 'stroke-width': 1.2, class: cls
+            }));
+            g.appendChild(createSVGEl('line', {
+              x1: sx - 4, y1: sy, x2: sx + 4, y2: sy,
+              stroke: '#64748b', 'stroke-width': 1.2
+            }));
+          };
+          ['11', '12', '14', '21', '22', '24'].forEach((lbl, idx) => {
+            const sx = c.x + 12, sy = c.y + 46 + idx * 16;
+            screwCircle(sx, sy, '#94a3b8', 'relay-screw');
+            const t = createSVGEl('text', {
+              x: c.x + 20, y: sy + 2.5, 'text-anchor': 'start',
+              fill: '#cbd5e1', 'font-size': 7, 'font-family': 'JetBrains Mono'
+            });
+            t.textContent = lbl;
+            g.appendChild(t);
           });
-          rSub.textContent = '14-PIN MY4N';
-          g.appendChild(rSub);
+          ['31', '32', '34', '41', '42', '44'].forEach((lbl, idx) => {
+            const sx = c.x + c.w - 12, sy = c.y + 46 + idx * 16;
+            screwCircle(sx, sy, '#94a3b8', 'relay-screw');
+            const t = createSVGEl('text', {
+              x: c.x + c.w - 20, y: sy + 2.5, 'text-anchor': 'end',
+              fill: '#cbd5e1', 'font-size': 7, 'font-family': 'JetBrains Mono'
+            });
+            t.textContent = lbl;
+            g.appendChild(t);
+          });
 
-          // Bottom screw labels (13 / 14 coil)
-          const rCoilLbl = createSVGEl('text', {
-            x: c.x + c.w / 2, y: c.y + c.h - 10, 'text-anchor': 'middle',
-            fill: '#94a3b8', 'font-size': 8.5, 'font-family': 'JetBrains Mono'
+          // Coil screws sit exactly on the existing wire landings at the bottom edge (y + h);
+          // the AC pair is swapped left-to-right vs the DC pair to match the drawn wires
+          const coilScrews = c.coilType === '24 VDC'
+            ? [{ label: 'A1', dx: 25 }, { label: 'A2', dx: 55 }]
+            : [{ label: 'A2', dx: 25 }, { label: 'A1', dx: 75 }];
+          coilScrews.forEach(({ label, dx }) => {
+            const sx = c.x + dx, sy = c.y + c.h;
+            g.appendChild(createSVGEl('circle', {
+              cx: sx, cy: sy, r: 6.5, fill: '#0f172a', stroke: c.accent, 'stroke-width': 1.6, class: 'relay-screw relay-coil-screw'
+            }));
+            g.appendChild(createSVGEl('line', {
+              x1: sx - 4, y1: sy, x2: sx + 4, y2: sy,
+              stroke: '#64748b', 'stroke-width': 1.2
+            }));
+            const t = createSVGEl('text', {
+              x: sx, y: sy - 11, 'text-anchor': 'middle',
+              fill: '#e2e8f0', 'font-size': 8, 'font-weight': 700, 'font-family': 'JetBrains Mono'
+            });
+            t.textContent = label;
+            g.appendChild(t);
           });
-          rCoilLbl.textContent = '13 · COIL · 14';
-          g.appendChild(rCoilLbl);
         } else if (c.type === 'tb') {
           g.appendChild(createSVGEl('rect', {
             x: c.x, y: c.y, width: c.w, height: c.h, rx: 5,
@@ -1077,15 +1136,6 @@
         t.textContent = str;
         return t;
       };
-      const mirrorD = (d) => {
-        let i = 0;
-        return d.replace(/-?\d+(?:\.\d+)?/g, (m) => {
-          const v = parseFloat(m);
-          const out = (i++ % 2 === 0) ? mx(v) : v;
-          return Number.isInteger(out) ? String(out) : String(Math.round(out * 10) / 10);
-        });
-      };
-
       // Static panel outline + brackets (mirrored; panel is symmetric about x=560)
       backRoot.appendChild(createSVGEl('rect', {
         x: 30, y: 24, width: 1060, height: 632, rx: 14,
@@ -1110,7 +1160,7 @@
       backRoot.appendChild(text(mx(250), 114, 'LEFT COLUMN — PROTECTION, INDICATORS & BUTTONS', {
         fill: '#94a3b8', 'font-size': 11, 'font-weight': 600, 'letter-spacing': 1
       }));
-      backRoot.appendChild(text(mx(775), 114, 'RIGHT COLUMN — 14-PIN MY4N RELAYS & TERMINAL BLOCKS', {
+      backRoot.appendChild(text(mx(775), 114, 'RIGHT COLUMN — 14-PIN DIN SOCKET RELAYS & TERMINAL BLOCKS', {
         fill: '#94a3b8', 'font-size': 11, 'font-weight': 600, 'letter-spacing': 1
       }));
 
@@ -1126,29 +1176,11 @@
         x: rectX(505, 540), y: 245, width: 540, height: 24, rx: 2,
         fill: 'url(#dinGrad)', stroke: '#1e293b', 'stroke-width': 1
       }));
-      backRoot.appendChild(text(mx(775), 238, 'DIN RAIL (MY4N SOCKETS)', {
+      backRoot.appendChild(text(mx(775), 238, 'DIN RAIL (PYF14A-N SOCKETS)', {
         fill: '#64748b', 'font-size': 9, 'font-family': 'JetBrains Mono'
       }));
 
-      // Behind-panel wire looms: same wires, mirrored coordinates, muted
-      const backWireLayer = createSVGEl('g', { id: 'back-wire-layer', class: 'rear-wire-layer' });
-      WIRES.forEach((w) => {
-        const path = createSVGEl('path', {
-          d: mirrorD(w.d),
-          stroke: w.color,
-          'stroke-width': w.width || 2.8,
-          class: 'rear-wire-path',
-          'data-id': w.id,
-          'data-layer': w.layer,
-          fill: 'none',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          opacity: 0.85
-        });
-        if (w.dash) path.setAttribute('stroke-dasharray', w.dash);
-        backWireLayer.appendChild(path);
-      });
-      backRoot.appendChild(backWireLayer);
+      // No rear wire paths: wires land on the front screw terminals, the rear face is plain housing
 
       // Rear component faces
       COMPONENTS.forEach((c) => {
@@ -1212,40 +1244,48 @@
             fill: '#cbd5e1', 'font-size': 10, 'font-family': 'JetBrains Mono', 'font-weight': 600
           }));
         } else if (c.type === 'relay') {
-          // Rear socket base only — no glass casing. Two rows of 7 pin sockets.
+          // Plain rear face: housing + DIN clip only — all wires land on the front screws
           const rx = rectX(c.x, c.w);
           g.appendChild(createSVGEl('rect', {
             x: rx, y: c.y, width: c.w, height: c.h, rx: 6,
             fill: '#1e293b', stroke: '#475569', 'stroke-width': 2, class: 'rear-relay-socket'
           }));
-          g.appendChild(text(rx + c.w / 2, c.y + 19, `${c.id} — 14-PIN SOCKET (REAR)`, {
+          g.appendChild(text(rx + c.w / 2, c.y + 19, `${c.id} — SOCKET REAR (PYF14A-N TYPE)`, {
             fill: '#f8fafc', 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono',
             textLength: 94, lengthAdjust: 'spacingAndGlyphs'
           }));
-          g.appendChild(text(rx + c.w / 2, c.y + 34, c.coilType + ' COIL', {
+          // Moulded centre panel
+          g.appendChild(createSVGEl('rect', {
+            x: rx + 14, y: c.y + 30, width: c.w - 28, height: 92, rx: 4,
+            fill: '#263449', stroke: '#475569', 'stroke-width': 1
+          }));
+          // DIN clip bar with clip ticks
+          g.appendChild(createSVGEl('rect', {
+            x: rx + 22, y: c.y + 44, width: c.w - 44, height: 14, rx: 3,
+            fill: '#475569', stroke: '#1e293b', 'stroke-width': 1
+          }));
+          [rx + 34, rx + c.w / 2, rx + c.w - 34].forEach((px) => {
+            g.appendChild(createSVGEl('line', {
+              x1: px, y1: c.y + 44, x2: px, y2: c.y + 58,
+              stroke: '#1e293b', 'stroke-width': 1.5
+            }));
+          });
+          g.appendChild(text(rx + c.w / 2, c.y + 54, 'DIN CLIP', {
+            fill: '#e2e8f0', 'font-size': 8, 'font-family': 'JetBrains Mono', 'letter-spacing': 1
+          }));
+          // Moulded ribs + coil rating
+          [72, 84, 96].forEach((dy) => {
+            g.appendChild(createSVGEl('line', {
+              x1: rx + 24, y1: c.y + dy, x2: rx + c.w - 24, y2: c.y + dy,
+              stroke: '#475569', 'stroke-width': 2
+            }));
+          });
+          g.appendChild(text(rx + c.w / 2, c.y + 114, c.coilType, {
             fill: c.accent, 'font-size': 9, 'font-weight': 700, 'font-family': 'JetBrains Mono'
           }));
-          for (let row = 0; row < 2; row++) {
-            for (let col = 0; col < 7; col++) {
-              const pinNo = row * 7 + col + 1;
-              const px = rx + 14 + col * ((c.w - 28) / 6);
-              const py = c.y + 58 + row * 50;
-              const isCoil = pinNo === 13 || pinNo === 14;
-              g.appendChild(createSVGEl('circle', {
-                cx: px, cy: py, r: 4,
-                fill: isCoil ? c.accent : '#0f172a',
-                stroke: isCoil ? c.accent : '#64748b',
-                'stroke-width': isCoil ? 2 : 1.2,
-                class: isCoil ? 'rear-relay-coil-pin' : 'rear-relay-pin'
-              }));
-              g.appendChild(text(px, py + 11, String(pinNo), {
-                fill: isCoil ? c.accent : '#94a3b8', 'font-size': 6, 'font-family': 'JetBrains Mono',
-                'font-weight': isCoil ? 700 : 400
-              }));
-            }
-          }
-          g.appendChild(text(rx + c.w / 2, c.y + c.h - 10, '13 · COIL · 14', {
-            fill: c.accent, 'font-size': 8.5, 'font-family': 'JetBrains Mono'
+          g.appendChild(text(rx + c.w / 2, c.y + c.h - 12, '14-PIN · 5A · DIN RAIL', {
+            fill: '#94a3b8', 'font-size': 7.5, 'font-family': 'JetBrains Mono',
+            textLength: 86, lengthAdjust: 'spacingAndGlyphs'
           }));
         } else if (c.type === 'tb') {
           // Two-level terminal block from behind: rows at cy 525 / 577, divider y=551
